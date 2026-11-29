@@ -9,8 +9,8 @@
   "projects": [
     {
       "slug": "astra",
-      "thumbnail": "/images/astra/hero.png",
-      "heroThumbnail": "/images/astra/hero.png",
+      "thumbnail": "/images/astra/AI-썸넬-1.png",
+      "heroThumbnail": "/images/astra/AI-썸넬-2.png",
       "title": "AI에게 통신 업무를<br>맡길 수 있을까?",
       "category": "AI Agent UX",
       "catClass": "ux",
