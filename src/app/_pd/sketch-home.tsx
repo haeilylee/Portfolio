@@ -40,6 +40,7 @@ function toGroups(projects: Project[]) {
 export default function SketchHome({ projects }: { projects: Project[] }) {
   const [intro, setIntro] = useState(0); // 0: 캐릭터만, 1: 소개·목록 등장
   const [y, setY] = useState(0); // 실제 스크롤 (흐름 안의 목록용)
+  const listRef = useRef<HTMLDivElement>(null);
   const [sy, setSy] = useState(0); // 부드럽게 따라가는 스크롤 (고정 요소용)
   const [introDone, setIntroDone] = useState(false);
   const groups = toGroups(projects);
@@ -68,8 +69,20 @@ export default function SketchHome({ projects }: { projects: Project[] }) {
 
   // 1 → 2 자동 재생 (스크롤하면 바로 넘어감)
   useEffect(() => {
+    // 상세의 "← Projects"(/#list)로 돌아오면 인트로를 건너뛰고, 캐릭터가 상단에 붙은 목록 화면으로 바로 간다
+    if (window.location.hash === "#list") {
+      setIntro(1);
+      setIntroDone(true);
+      history.replaceState(null, "", "/");
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        const el = listRef.current;
+        if (!el) return;
+        // 목록은 RELEASE 이후 REL/2*0.62px 아래로 밀려 보인다. 첫 행이 도킹된 캐릭터(66+44px) 아래 오도록
+        window.scrollTo({ top: Math.max(420, el.offsetTop + 87 - 130), behavior: "instant" as ScrollBehavior });
+      }));
+    }
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const t = setTimeout(() => setIntro(1), reduce ? 0 : 900);
+    const t = setTimeout(() => setIntro((v) => v || 1), reduce ? 0 : 900);
     const t2 = setTimeout(() => setIntroDone(true), reduce ? 0 : 2300);
     // 고정 요소(캐릭터·소개)는 스크롤 값을 부드럽게 따라가게(관성) — 위로 올라갈 때 툭툭 끊기지 않도록
     let raf = 0;
@@ -221,7 +234,7 @@ export default function SketchHome({ projects }: { projects: Project[] }) {
       <div style={{ height: "calc(100vh - 64px)" }} />
 
       {/* 목록 (2단계에서 아래에서 올라옴, 3단계에서 행마다 떠오름) */}
-      <div style={{ maxWidth: 1100, margin: "0 auto", padding: "0 24px 55vh", opacity: intro ? 1 : 0, transform: `translateY(${(intro ? 0 : 40) + listShift}px)`, transition: !introDone ? `opacity .8s .55s ${EASE}, transform .8s .55s ${EASE}` : "none" }}>
+      <div ref={listRef} style={{ maxWidth: 1100, margin: "0 auto", padding: "0 24px 55vh", opacity: intro ? 1 : 0, transform: `translateY(${(intro ? 0 : 40) + listShift}px)`, transition: !introDone ? `opacity .8s .55s ${EASE}, transform .8s .55s ${EASE}` : "none" }}>
         {groups.map((g) =>
           g.rows.map((r, i) => <RowView key={g.series + i} r={r} label={i === 0 ? g.series : ""} />)
         )}

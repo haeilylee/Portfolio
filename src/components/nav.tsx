@@ -29,7 +29,7 @@ export default function Nav() {
         onMouseLeave={() => setOpen(false)}
       >
         <Link
-          href="/"
+          href="/#list"
           style={{ display: "flex", alignItems: "center", gap: "8px", textDecoration: "none" }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}

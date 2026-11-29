@@ -11,6 +11,7 @@
 - **이미지 규격**: 홈 목록 썸네일(`thumbnail`)은 121×140px 세로형(모바일 96×112)으로 가운데가 잘려 보인다. 권장 726×840(6:7). 상세 히어로(`heroThumbnail`)는 760×380px(2:1). 권장 1520×760, 비우면 썸네일을 쓴다. Admin 미리보기도 이 비율로 자른다.
 - **상세에 핵심 인사이트(인용) 줄을 넣지 않는다**(2026-11-29 사용자 지정). `src/components/project-detail.tsx`에서 뺐고, `insight`·`insightHighlights` 데이터와 Admin 입력란은 그대로 둔다(TW 사이트는 계속 노출).
 - **리스트 블록 번호 색은 옵션이다**(2026-11-29, 시안 A 채택). 기본은 파랑 배지(`#2c5cff`). Admin 리스트 블록의 "번호 색"에서 빨강을 고르면 `tone: "red"` → 빨강 배지(`#f04452`) + 카드 배경도 회색 대신 빨강 5% 불투명도(`rgba(240, 68, 82, 0.05)`). 시안 비교: `/preview/list-number`.
+- **상세에서 홈으로 돌아가는 링크**("← Projects", 상단 "Hakyeong Lee", 시리즈 이름)는 `/#list`로 간다(2026-11-29 사용자 지정). 홈은 `#list`면 인트로를 건너뛰고 캐릭터가 상단에 작게 붙은 목록 화면으로 바로 스크롤한다(`sketch-home.tsx`).
 - 홈 목록 설명(`outcomes[0]`)의 `<br>`은 줄바꿈으로 보인다(`renderTitle`).
 - 상세(`/projects/[slug]`)는 기존 글 형식 그대로 둔다(2026-11-26 사용자 지정). 새 상세 인터랙션은 `/preview`에서 따로 검토한다.
 - 시안 보관: `src/app/preview/home`(홈), `src/app/preview/dark`·`light`(상세 플레이어), 공통 `src/app/preview/_shared`
