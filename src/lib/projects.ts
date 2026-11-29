@@ -11,7 +11,7 @@ export type Block =
   | { type: "image"; src: string; alt?: string; caption?: string }
   | { type: "code"; code: string; lang?: string; filename?: string }
   | { type: "callout"; label: string; content: string }
-  | { type: "list"; items: { title?: string; content: string }[] }
+  | { type: "list"; items: { title?: string; content: string }[]; /** 번호 색. 비우면 기본(파랑) */ tone?: "red" }
   | { type: "table"; rows: { term: string; desc: string }[] }
   | { type: "spacer"; height?: number }
   | { type: "divider" }

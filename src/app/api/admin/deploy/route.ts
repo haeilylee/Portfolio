@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { commitAndPushContent, currentTarget } from "@/lib/site-target";
+import { commitAndPushContent, contentStatus, currentTarget } from "@/lib/site-target";
 
 /**
  * 배포 = 현재 브랜치로 push. main → haeilylee-portfolio, design → haeilydesign-portfolio 가
@@ -7,7 +7,8 @@ import { commitAndPushContent, currentTarget } from "@/lib/site-target";
  */
 export async function GET() {
   if (process.env.NODE_ENV !== "development") return NextResponse.json({ error: "로컬에서만 사용 가능해요." }, { status: 403 });
-  return NextResponse.json(await currentTarget());
+  const [target, status] = await Promise.all([currentTarget(), contentStatus()]);
+  return NextResponse.json({ ...target, ...status });
 }
 
 export async function POST() {

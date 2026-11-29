@@ -17,7 +17,7 @@ export const PD_SERIES = [
 
 /** 라이브 사이트의 소분류 표기 */
 export const PD_META: Record<string, { series: string; label: string; tint: string }> = {
-  astra: { series: "Product Design", label: "AI Agent UX", tint: "#e9edf8" },
+  aiagent: { series: "Product Design", label: "AI Agent UX", tint: "#e9edf8" },
   "shinhan-investment": { series: "Product Design", label: "신한투자증권 UX 인턴십", tint: "#eef3fb" },
   sdui: { series: "AI Workflow", label: "Component Registry", tint: "#eaf0fd" },
   "ai-requirements": { series: "AI Workflow", label: "PRD Automation", tint: "#f3eefc" },

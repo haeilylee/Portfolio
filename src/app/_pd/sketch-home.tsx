@@ -6,6 +6,7 @@ import type { Project } from "@/lib/projects";
 import { hero } from "@/lib/projects";
 import { PD_META, PD_SERIES, plainTitle } from "./story";
 import { StoryStyles } from "./ui";
+import { renderTitle } from "@/lib/format-title";
 
 /**
  * 홈 — 사용자 스케치(1·2·3) 기준 + 토스 Simplicity에서 가져온 인터랙션.
@@ -287,7 +288,7 @@ function RowView({ r, label }: { r: Row; label: string }) {
             {r.title}
           </div>
           {r.period && <div style={{ fontSize: 14, color: "#aaa", marginBottom: 16 }}>{r.period}</div>}
-          <div style={{ fontSize: 13.5, lineHeight: 1.45, color: "#666", maxWidth: 560, wordBreak: "keep-all" }}>{r.desc}</div>
+          <div style={{ fontSize: 13.5, lineHeight: 1.45, color: "#666", maxWidth: 560, wordBreak: "keep-all" }}>{renderTitle(r.desc)}</div>
         </div>
       </div>
     </>

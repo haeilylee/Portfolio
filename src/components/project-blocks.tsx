@@ -203,7 +203,7 @@ export function renderBlock(block: Block, idx: number) {
             style={{
               position: "relative",
               padding: "14px 16px 14px 50px",
-              background: "#f5f6f8",
+              background: block.tone === "red" ? "rgba(240, 68, 82, 0.05)" : "#f5f6f8", // 빨강: #f04452 5%
               borderRadius: "12px",
               fontSize: "16px",
               lineHeight: 1.75,
@@ -219,7 +219,7 @@ export function renderBlock(block: Block, idx: number) {
               width: "22px",
               height: "22px",
               borderRadius: "7px",
-              background: "#2c5cff",
+              background: block.tone === "red" ? "#f04452" : "#2c5cff", // tone: 리스트 넘버링 색 옵션 (기본 파랑 · 빨강)
               color: "#fff",
               fontSize: "11px",
               fontWeight: 700,

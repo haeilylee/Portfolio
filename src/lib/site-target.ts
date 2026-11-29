@@ -18,6 +18,18 @@ export async function currentTarget(cwd = process.cwd()) {
   return { branch, site: SITES[branch] ?? null };
 }
 
+/** 아직 운영에 안 나간 콘텐츠: 커밋 안 된 content.json·이미지 변경 여부 + push 안 된 커밋 수 */
+export async function contentStatus(cwd = process.cwd()) {
+  const { stdout } = await execAsync("git status --porcelain -- src/data/content.json public/images", { cwd });
+  let ahead = 0;
+  try {
+    const { branch } = await currentTarget(cwd);
+    const r = await execAsync(`git rev-list --count origin/${branch}..HEAD`, { cwd });
+    ahead = Number(r.stdout.trim()) || 0;
+  } catch {}
+  return { dirty: stdout.trim().length > 0, ahead };
+}
+
 /** content.json·이미지만 커밋하고 현재 브랜치로 푸시. 코드 변경은 건드리지 않는다. */
 export async function commitAndPushContent(cwd = process.cwd()) {
   const { branch, site } = await currentTarget(cwd);

@@ -4,7 +4,7 @@ import type { Project, Section } from "@/lib/projects";
 import { gradientMap, categoryColor } from "@/lib/category-styles";
 import { getCollection } from "@/lib/collections";
 import { renderTitle, stripTitleBreaks } from "@/lib/format-title";
-import { renderBlock, renderWithHighlights } from "@/components/project-blocks";
+import { renderBlock } from "@/components/project-blocks";
 import TocNav from "@/components/toc-nav";
 import ReadingProgress from "@/components/reading-progress";
 import Reveal from "@/components/reveal";
@@ -34,7 +34,6 @@ export default function ProjectDetail({ project }: { project: Project }) {
     ...sections.map((s) => ({ id: s.id, label: s.title, group: s.group, subgroup: s.subgroup })),
   ];
 
-  const h2: React.CSSProperties = { fontSize: "18px", fontWeight: 700, letterSpacing: "-0.045em", color: "#111", margin: "0 0 14px" };
   const eyebrowLabel: React.CSSProperties = { fontSize: "11px", textTransform: "uppercase", letterSpacing: "0.07em", color: "#ccc", fontWeight: 600, marginBottom: "10px" };
 
   return (
@@ -70,11 +69,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
             {hero && <img src={hero} alt={stripTitleBreaks(project.title)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />}
           </div>
 
-
-          <h2 style={h2}>핵심 인사이트</h2>
-          <blockquote style={{ margin: "0 0 36px", padding: "18px 22px", borderLeft: "3px solid #111", background: "#fafafa", fontSize: "14px", color: "#444", lineHeight: 1.8, letterSpacing: "-0.025em", wordBreak: "keep-all" }}>
-            {renderWithHighlights(project.insight, project.insightHighlights)}
-          </blockquote>
+          {/* PD 사이트는 핵심 인사이트(인용)를 상세에 넣지 않는다(2026-11-29). 데이터(insight)는 Admin에 남겨 둔다 */}
 
           {/* Skills & Tools — 컴팩트 2단 */}
           <div className="detail-meta">
