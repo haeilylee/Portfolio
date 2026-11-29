@@ -11,7 +11,7 @@
       "slug": "astra",
       "thumbnail": "/images/astra/AI-썸넬-1.png",
       "heroThumbnail": "/images/astra/AI-썸넬-2.png",
-      "title": "CS 문의 줄이는, <br> 차세대 통신 플랫폼 AI Agent 설계하기",
+      "title": "통신 상담사의 업무를 AI Agent의 경험으로 설계하기",
       "category": "AI Agent UX",
       "catClass": "ux",
       "collection": "design-systems",
@@ -22,9 +22,7 @@
         "AI Prototyping"
       ],
       "outcomes": [
-        "상담사의 업무(의도 파악 → 업무 추천 → 처리 → 결과 안내)를 실제 업무 처리까지 이어지는 AI Agent 경험으로 설계",
-        "AI-Readable 디자인 시스템으로 케이스 프로토타이핑, 조건별 응답과 정책 근거를 대조해 보정",
-        "고객 개입 조건을 기준으로 응답을 8가지 구조로 정리해 다른 업무에도 적용할 설계 기준 마련"
+        "단순한 정보 조회부터 복잡한 통신 업무까지, <br> 고객센터가 하던 일을 하나의 대화 안에서 해결하는 AI Agent 경험을 설계했습니다."
       ],
       "tools": [],
       "insight": "AI Agent의 경험은 답변을 잘 만드는 것에서 끝나지 않아요. 고객의 요청을 실제 업무로 바꾸고, 그 과정에서 발생하는 수많은 조건을 설계해야 했습니다.",
