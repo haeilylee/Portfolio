@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { RETURN_TO_LIST } from "@/components/list-link";
 import type { Project } from "@/lib/projects";
 import { hero } from "@/lib/projects";
 import { PD_META, PD_SERIES, plainTitle } from "./story";
@@ -38,11 +39,21 @@ function toGroups(projects: Project[]) {
 }
 
 export default function SketchHome({ projects }: { projects: Project[] }) {
-  const [intro, setIntro] = useState(0); // 0: 캐릭터만, 1: 소개·목록 등장
+  // 상세에서 "← Projects" 등으로 돌아온 경우: 인트로·등장 애니메이션 없이 목록 화면을 첫 프레임부터 그린다.
+  // (클라이언트 이동에서만 켜지므로 SSR 하이드레이션과 어긋나지 않는다)
+  const [skip] = useState(() => {
+    if (typeof window === "undefined") return false;
+    try {
+      return sessionStorage.getItem(RETURN_TO_LIST) === "1";
+    } catch {
+      return false;
+    }
+  });
+  const [intro, setIntro] = useState(skip ? 1 : 0); // 0: 캐릭터만, 1: 소개·목록 등장
   const [y, setY] = useState(0); // 실제 스크롤 (흐름 안의 목록용)
   const listRef = useRef<HTMLDivElement>(null);
   const [sy, setSy] = useState(0); // 부드럽게 따라가는 스크롤 (고정 요소용)
-  const [introDone, setIntroDone] = useState(false);
+  const [introDone, setIntroDone] = useState(skip);
   const groups = toGroups(projects);
   // 소개는 content.json(Admin 입력값). 문단은 빈 줄, 문단 안 줄바꿈은 줄바꿈으로 구분한다.
   // 첫 문단은 등장할 때 자동으로, 두 번째 문단은 스크롤에 맞춰 글자별로 채워진다.
@@ -50,7 +61,7 @@ export default function SketchHome({ projects }: { projects: Project[] }) {
   const withBreaks = (p = "") => p.trim().split("\n").flatMap((l, i) => (i ? ["\n", l.trim()] : [l.trim()]));
   const leadParts = withBreaks(paras[0]);
   const restParts = withBreaks(paras.slice(1).join("\n"));
-  const [introFill, setIntroFill] = useState(0);
+  const [introFill, setIntroFill] = useState(skip ? 1 : 0);
   useEffect(() => {
     if (!intro) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -67,20 +78,23 @@ export default function SketchHome({ projects }: { projects: Project[] }) {
     return () => cancelAnimationFrame(raf);
   }, [intro]);
 
+  // 돌아온 경우: 그리기 전에 목록 위치로 스크롤하고 스크롤 상태도 맞춘다
+  useLayoutEffect(() => {
+    if (!skip) return;
+    try {
+      sessionStorage.removeItem(RETURN_TO_LIST);
+    } catch {}
+    const el = listRef.current;
+    if (!el) return;
+    // 목록은 RELEASE 이후 REL/2*0.62px 아래로 밀려 보인다. 첫 행이 도킹된 캐릭터(66+44px) 아래 오도록
+    const top = Math.max(420, el.offsetTop + 87 - 130);
+    window.scrollTo(0, top);
+    setY(top);
+    setSy(top);
+  }, [skip]);
+
   // 1 → 2 자동 재생 (스크롤하면 바로 넘어감)
   useEffect(() => {
-    // 상세의 "← Projects"(/#list)로 돌아오면 인트로를 건너뛰고, 캐릭터가 상단에 붙은 목록 화면으로 바로 간다
-    if (window.location.hash === "#list") {
-      setIntro(1);
-      setIntroDone(true);
-      history.replaceState(null, "", "/");
-      requestAnimationFrame(() => requestAnimationFrame(() => {
-        const el = listRef.current;
-        if (!el) return;
-        // 목록은 RELEASE 이후 REL/2*0.62px 아래로 밀려 보인다. 첫 행이 도킹된 캐릭터(66+44px) 아래 오도록
-        window.scrollTo({ top: Math.max(420, el.offsetTop + 87 - 130), behavior: "instant" as ScrollBehavior });
-      }));
-    }
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const t = setTimeout(() => setIntro((v) => v || 1), reduce ? 0 : 900);
     const t2 = setTimeout(() => setIntroDone(true), reduce ? 0 : 2300);
@@ -118,7 +132,7 @@ export default function SketchHome({ projects }: { projects: Project[] }) {
   // 시작과 끝이 모두 부드러운 easeInOut (smootherstep)
   const ease = (t: number) => t * t * t * (t * (t * 6 - 15) + 10);
   // 한 번 다 읽은 문장은 위로 올라가도 다시 흐려지지 않는다
-  const filled = useRef(0);
+  const filled = useRef(skip ? 1 : 0);
   /* ── 키감 (단위 px, 스크롤 위치 기준) ─────────────────────────
    *   0 ─ 260  READ    : 캐릭터·소개 제자리. 두 번째 문단이 글자별로 진해진다
    * 280 ─      RELEASE : 캐릭터와 소개가 한 덩어리로 스크롤과 1:1로 올라가며 작아진다
@@ -168,7 +182,7 @@ export default function SketchHome({ projects }: { projects: Project[] }) {
 
       {/* 상단 고정: 이름 + 캐릭터 */}
       <div style={{ position: "fixed", top: 0, left: 0, right: 0, height: 140, zIndex: 20, pointerEvents: "none", background: `linear-gradient(#fff 70%, rgba(255,255,255,0))`, opacity: k, transition: "opacity .2s" }} />
-      <div style={{ position: "fixed", top: 36, left: 0, right: 0, textAlign: "center", zIndex: 30, fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif", fontSize: 14, letterSpacing: "-0.01em", animation: `sk-in .6s ${EASE} both` }}>
+      <div style={{ position: "fixed", top: 36, left: 0, right: 0, textAlign: "center", zIndex: 30, fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif", fontSize: 14, letterSpacing: "-0.01em", animation: skip ? "none" : `sk-in .6s ${EASE} both` }}>
         Product Designer • Hakyeong Lee
       </div>
       <Link
@@ -193,7 +207,7 @@ export default function SketchHome({ projects }: { projects: Project[] }) {
         }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/profile.webp" alt="Hakyeong Lee" style={{ width: "100%", height: "100%", display: "block", animation: `sk-pop .7s .15s ${EASE} both` }} />
+        <img src="/profile.webp" alt="Hakyeong Lee" style={{ width: "100%", height: "100%", display: "block", animation: skip ? "none" : `sk-pop .7s .15s ${EASE} both` }} />
       </Link>
 
       {/* 소개 (2단계) — 화면에 고정된 채 스크롤에 따라 단어별로 진해지고, 글자가 작아지며 올라간다 */}
@@ -214,7 +228,7 @@ export default function SketchHome({ projects }: { projects: Project[] }) {
             pointerEvents: "none",
           }}
         >
-          <div style={{ animation: `sk-in .7s .5s ${EASE} both` }}>
+          <div style={{ animation: skip ? "none" : `sk-in .7s .5s ${EASE} both` }}>
             <p style={{ margin: 0, fontSize: 22, fontWeight: 600, lineHeight: 1.45, letterSpacing: "-0.03em", wordBreak: "keep-all" }}>
               <CharFill parts={leadParts} progress={introFill} dim={[217, 217, 217]} ink={[25, 25, 25]} />
             </p>
@@ -236,7 +250,7 @@ export default function SketchHome({ projects }: { projects: Project[] }) {
       {/* 목록 (2단계에서 아래에서 올라옴, 3단계에서 행마다 떠오름) */}
       <div ref={listRef} style={{ maxWidth: 1100, margin: "0 auto", padding: "0 24px 55vh", opacity: intro ? 1 : 0, transform: `translateY(${(intro ? 0 : 40) + listShift}px)`, transition: !introDone ? `opacity .8s .55s ${EASE}, transform .8s .55s ${EASE}` : "none" }}>
         {groups.map((g) =>
-          g.rows.map((r, i) => <RowView key={g.series + i} r={r} label={i === 0 ? g.series : ""} />)
+          g.rows.map((r, i) => <RowView key={g.series + i} r={r} label={i === 0 ? g.series : ""} instant={skip} />)
         )}
       </div>
     </div>
@@ -269,9 +283,9 @@ function CharFill({ parts, progress, dim, ink, soft = 7 }: { parts: string[]; pr
 }
 
 /** 목록 한 줄 — 화면에 들어올 때 흐림+상승으로 떠오른다. 들어오기 전엔 흐리게 보인다(스케치 3의 아래 행). */
-function RowView({ r, label }: { r: Row; label: string }) {
+function RowView({ r, label, instant }: { r: Row; label: string; instant?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [on, setOn] = useState(false);
+  const [on, setOn] = useState(!!instant);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;

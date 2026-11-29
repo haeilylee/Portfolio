@@ -6,6 +6,7 @@ import { getCollection } from "@/lib/collections";
 import { renderTitle, stripTitleBreaks } from "@/lib/format-title";
 import { renderBlock } from "@/components/project-blocks";
 import TocNav from "@/components/toc-nav";
+import ListLink from "@/components/list-link";
 import ReadingProgress from "@/components/reading-progress";
 import Reveal from "@/components/reveal";
 import CodeBlock from "@/components/code-block";
@@ -45,14 +46,14 @@ export default function ProjectDetail({ project }: { project: Project }) {
       <div className="project-detail-container" style={{ maxWidth: "808px", margin: "0 auto", padding: "0 24px" }}>
         <article style={{ padding: "40px 0 80px" }}>
           <div style={{ marginBottom: "24px" }}>
-            <Link href="/#list" style={{ fontSize: "13px", color: "#aaa", letterSpacing: "-0.02em" }}>← Projects</Link>
+            <ListLink style={{ fontSize: "13px", color: "#aaa", letterSpacing: "-0.02em" }}>← Projects</ListLink>
           </div>
 
           {/* Eyebrow: 컬렉션 · 카테고리 · 기간 */}
           <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap", marginBottom: "12px", fontSize: "11px", fontWeight: 600, letterSpacing: "-0.01em" }}>
             {collection && (
               <>
-                <Link href="/#list" style={{ color: collection.color }}>{collection.title}</Link>
+                <ListLink style={{ color: collection.color }}>{collection.title}</ListLink>
                 <span style={{ color: "#e0e0e0" }}>·</span>
               </>
             )}

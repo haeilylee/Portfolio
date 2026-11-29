@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import ListLink from "@/components/list-link";
 import { useState } from "react";
 
 export default function Nav() {
@@ -28,8 +29,7 @@ export default function Nav() {
         onMouseEnter={() => setOpen(true)}
         onMouseLeave={() => setOpen(false)}
       >
-        <Link
-          href="/#list"
+        <ListLink
           style={{ display: "flex", alignItems: "center", gap: "8px", textDecoration: "none" }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -41,7 +41,7 @@ export default function Nav() {
           <span style={{ fontSize: "14px", fontWeight: 600, letterSpacing: "-0.04em", color: "var(--tx-1)" }}>
             Hakyeong Lee
           </span>
-        </Link>
+        </ListLink>
 
         {/* Contact 말풍선 */}
         {open && (
