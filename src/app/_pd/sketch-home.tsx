@@ -7,7 +7,6 @@ import type { Project } from "@/lib/projects";
 import { hero } from "@/lib/projects";
 import { PD_META, PD_SERIES, plainTitle } from "./story";
 import { StoryStyles } from "./ui";
-import { renderTitle } from "@/lib/format-title";
 
 /**
  * 홈 — 사용자 스케치(1·2·3) 기준 + 토스 Simplicity에서 가져온 인터랙션.
@@ -315,7 +314,7 @@ function RowView({ r, label, instant }: { r: Row; label: string; instant?: boole
             {r.title}
           </div>
           {r.period && <div style={{ fontSize: 14, color: "#aaa", marginBottom: 16 }}>{r.period}</div>}
-          <div style={{ fontSize: 13.5, lineHeight: 1.45, color: "#666", maxWidth: 560, wordBreak: "keep-all" }}>{renderTitle(r.desc)}</div>
+          <div style={{ fontSize: 13.5, lineHeight: 1.45, color: "#424242", maxWidth: 560, wordBreak: "keep-all" }}>{renderDesc(r.desc)}</div>
         </div>
       </div>
     </>
@@ -340,4 +339,27 @@ function RowView({ r, label, instant }: { r: Row; label: string; instant?: boole
       )}
     </div>
   );
+}
+
+/**
+ * 홈 목록 설명. <br> = 줄바꿈. "※"로 시작하는 줄은 주석으로 보인다
+ * — 위 여백 5px, 이탤릭, 불투명도 65% (2026-11-30 사용자 지정)
+ */
+function renderDesc(desc: string) {
+  return desc.split(/<br\s*\/?>/i).map((line, i) => {
+    const t = line.trim();
+    if (t.startsWith("※")) {
+      return (
+        <span key={i} style={{ display: "block", marginTop: 5, fontStyle: "italic", opacity: 0.65, color: "#666" }}>
+          {t}
+        </span>
+      );
+    }
+    return (
+      <span key={i}>
+        {i > 0 && <br />}
+        {t}
+      </span>
+    );
+  });
 }

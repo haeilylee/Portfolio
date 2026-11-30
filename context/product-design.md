@@ -12,7 +12,7 @@
 - **상세에 핵심 인사이트(인용) 줄을 넣지 않는다**(2026-11-29 사용자 지정). `src/components/project-detail.tsx`에서 뺐고, `insight`·`insightHighlights` 데이터와 Admin 입력란은 그대로 둔다(TW 사이트는 계속 노출).
 - **리스트 블록 번호 색은 옵션이다**(2026-11-29, 시안 A 채택). 기본은 파랑 배지(`#2c5cff`). Admin 리스트 블록의 "번호 색"에서 빨강을 고르면 `tone: "red"` → 빨강 배지(`#f04452`) + 카드 배경도 회색 대신 빨강 5% 불투명도(`rgba(240, 68, 82, 0.05)`). 시안 비교: `/preview/list-number`.
 - **상세에서 홈으로 돌아가는 링크**("← Projects", 상단 "Hakyeong Lee", 시리즈 이름)는 `ListLink`(`src/components/list-link.tsx`)로 홈에 간다(2026-11-29 사용자 지정). 클릭 시 sessionStorage 표시 → 홈(`sketch-home.tsx`)이 첫 프레임부터 인트로·등장 애니메이션 없이 캐릭터가 상단에 작게 붙은 목록 화면을 그리고 그 위치로 스크롤한다(`scroll={false}`). 해시(`/#list`) 방식은 화면이 끊겨 보여서 쓰지 않는다.
-- 홈 목록 설명(`outcomes[0]`)의 `<br>`은 줄바꿈으로 보인다(`renderTitle`).
+- 홈 목록 설명(`outcomes[0]`)의 `<br>`은 줄바꿈으로 보인다. 본문 글자색 `#424242`(기존 #666에서 20%씩 두 번 진하게, 2026-11-30). **`※`로 시작하는 줄은 주석 스타일**: 위 여백 5px, 이탤릭, 불투명도 65%, 글자색은 기존 #666 유지(2026-11-30 사용자 지정, `sketch-home.tsx`의 `renderDesc`).
 - 상세(`/projects/[slug]`)는 기존 글 형식 그대로 둔다(2026-11-26 사용자 지정). 새 상세 인터랙션은 `/preview`에서 따로 검토한다.
 - 시안 보관: `src/app/preview/home`(홈), `src/app/preview/dark`·`light`(상세 플레이어), 공통 `src/app/preview/_shared`
 - 참고: 2026-11-23 `design` 브랜치에서 했던 작업(Featured 캐러셀 제거, "다른 프로젝트 보러가기" 목록, `ai-workflow`/`product-design` 키 변경, 새 bio)은 2026-11-27 정리 때 11-26 배포본 기준으로 덮었다. 다시 쓰려면 커밋 `3c3e5bb`에서 가져온다.

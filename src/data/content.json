@@ -301,9 +301,9 @@
     },
     {
       "slug": "shinhan-investment",
-      "thumbnail": "/images/shinhan/01.webp",
-      "heroThumbnail": "/images/shinhan/01.webp",
-      "title": "내 종목이 왜 움직였는지,<br>홈에서 바로",
+      "thumbnail": "/images/shinhan-investment/ddd.png",
+      "heroThumbnail": "/images/shinhan-investment/썸넬-2.png",
+      "title": "해외주식 홈 화면의 콘텐츠 탐색 경험 개선하기",
       "category": "UX 인턴십",
       "catClass": "ux",
       "collection": "design-systems",
@@ -314,9 +314,7 @@
         "Prototyping"
       ],
       "outcomes": [
-        "개편안 기준 해외주식 홈 페이지 길이 약 47% 단축",
-        "12개월치 투자 커뮤니티 반응을 구조화해 이슈 유형별(긴급·시즈널·반복) 콘텐츠 노출 방식 설계",
-        "보유 종목 아래 AI 말풍선 → 이슈 요약 → 참고 자료로 이어지는 흐름 제안, 사내 타운홀에서 발표"
+        "금리부터 뉴스까지, 뒤섞인 투자 정보 속에서 무엇부터 볼 지 막막하셨죠? <br> 1년간의 투자 커뮤니티 흐름을 분석해, 콘텐츠 탐색 몰입도를 높이는 MTS 홈 화면을 제안했습니다. <br> ※ 해당 개선안은 인턴십 기간 중 그룹장님의 제안으로 연말 타운홀 미팅에서 발표되었습니다."
       ],
       "tools": [],
       "insight": "시세를 보는 순간에, 그 시세를 이해할 단서도 가까이 있어야 했어요.",
