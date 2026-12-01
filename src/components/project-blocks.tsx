@@ -194,6 +194,41 @@ export function renderBlock(block: Block, idx: number) {
       </div>
     );
   }
+  if (block.type === "list" && block.layout === "stacked") {
+    // 제목 아래 내용: 항목마다 회색 카드(기존 리스트와 같은 배경) + 번호 배지 + 굵은 제목 줄 + 그 아래 설명
+    const red = block.tone === "red";
+    const badge = red ? "#f04452" : "#2c5cff";
+    return (
+      <ol key={idx} style={{ listStyle: "none", padding: 0, margin: "28px 0", display: "flex", flexDirection: "column", gap: "12px" }}>
+        {block.items.map((item, i) => (
+          <li key={i} style={{ display: "flex", gap: "16px", alignItems: "flex-start", wordBreak: "keep-all", padding: "20px 22px", borderRadius: "14px", background: red ? "rgba(240, 68, 82, 0.05)" : "#f5f6f8" }}>
+            <span style={{
+              width: "26px",
+              height: "26px",
+              borderRadius: "8px",
+              background: badge,
+              color: "#fff",
+              fontSize: "13px",
+              fontWeight: 700,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              flexShrink: 0,
+              marginTop: "1px",
+            }}>
+              {i + 1}
+            </span>
+            <div style={{ minWidth: 0 }}>
+              {item.title && (
+                <div style={{ fontSize: "17px", fontWeight: 700, color: "#111", letterSpacing: "-0.03em", lineHeight: 1.6, marginBottom: "6px" }}>{item.title}</div>
+              )}
+              <div style={{ fontSize: "16px", lineHeight: 1.75, letterSpacing: "-0.02em", color: "#474c55" }}>{renderInlineText(item.content)}</div>
+            </div>
+          </li>
+        ))}
+      </ol>
+    );
+  }
   if (block.type === "list") {
     return (
       <ol key={idx} style={{ listStyle: "none", padding: 0, margin: "28px 0", display: "flex", flexDirection: "column", gap: "10px" }}>

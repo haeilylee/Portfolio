@@ -17,6 +17,8 @@ type Block = {
   items?: { title?: string; content: string }[];
   /** 리스트 번호 색. 없으면 기본(파랑) */
   tone?: "red";
+  /** 리스트 모양. 없으면 카드형, "stacked"면 제목 아래 내용 */
+  layout?: "stacked";
   rows?: { term: string; desc: string }[];
   height?: number;
   step?: string; title?: string; tag?: string; tagColor?: string;
@@ -730,6 +732,14 @@ function BlockEditor({ block, bi, n, slug, onChange, onMove, onDuplicate, onRemo
             {([["", "기본 (파랑)", "#2c5cff"], ["red", "빨강", "#f04452"]] as const).map(([v, label, color]) => (
               <button key={v} type="button" className={(block.tone ?? "") === v ? "on" : ""} onClick={() => onChange({ tone: v || undefined })}>
                 <i style={{ background: color }}>1</i>{label}
+              </button>
+            ))}
+          </div>
+          <div className="ad-tone">
+            <span>모양</span>
+            {([["", "카드 (제목·내용 한 줄)"], ["stacked", "제목 아래 내용"]] as const).map(([v, label]) => (
+              <button key={v} type="button" className={(block.layout ?? "") === v ? "on" : ""} style={{ paddingLeft: 10 }} onClick={() => onChange({ layout: v || undefined })}>
+                {label}
               </button>
             ))}
           </div>

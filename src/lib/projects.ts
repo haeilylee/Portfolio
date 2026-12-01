@@ -11,7 +11,7 @@ export type Block =
   | { type: "image"; src: string; alt?: string; caption?: string }
   | { type: "code"; code: string; lang?: string; filename?: string }
   | { type: "callout"; label: string; content: string }
-  | { type: "list"; items: { title?: string; content: string }[]; /** 번호 색. 비우면 기본(파랑) */ tone?: "red" }
+  | { type: "list"; items: { title?: string; content: string }[]; /** 번호 색. 비우면 기본(파랑) */ tone?: "red"; /** 모양. 비우면 카드형(제목·내용 한 줄), "stacked"면 제목 아래 내용 */ layout?: "stacked" }
   | { type: "table"; rows: { term: string; desc: string }[] }
   | { type: "spacer"; height?: number }
   | { type: "divider" }
