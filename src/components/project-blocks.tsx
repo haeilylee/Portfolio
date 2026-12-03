@@ -141,7 +141,7 @@ export function renderBlock(block: Block, idx: number) {
   }
   if (block.type === "image") {
     return (
-      <figure key={idx} style={{ margin: "32px 0" }}>
+      <figure key={idx} data-media={block.src} style={{ margin: "32px 0" }}>
         <ImageZoom src={block.src} alt={block.alt ?? ""} />
         {block.caption && (
           <figcaption style={{ fontSize: "12px", color: "#bbb", textAlign: "center", marginTop: "8px", letterSpacing: "-0.02em" }}>

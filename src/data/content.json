@@ -11,6 +11,21 @@
       "slug": "aiagent",
       "thumbnail": "/images/astra/AI-썸넬-1.png",
       "heroThumbnail": "/images/astra/AI-썸넬-2.png",
+      "overview": {
+        "summary": "복잡한 비즈니스 정책을 AI의 동작 로직과 고객 경험으로 연결하는 Agent UX를 설계하고 있습니다.",
+        "results": [
+          {
+            "title": "UX Library 구축",
+            "desc": "통신 업무 정책과 고객 맥락에 따른 Agent의 판단 범위, 응답 패턴 및 고객 개입 방식 체계화",
+            "media": "/images/aiagent/힘내자아자-1.png"
+          },
+          {
+            "title": "AI 시뮬레이션 기반 정책 발굴",
+            "desc": "기존 정책의 사각지대 발굴 및 통신 업무 전반에 적용 가능한 공통 UX 설계 기준 도출",
+            "media": "/images/aiagent/data-gift-test.gif"
+          }
+        ]
+      },
       "title": "나보다 내 통신 생활을 잘 아는 AI Agent 설계하기",
       "category": "AI Agent UX",
       "catClass": "ux",
@@ -231,6 +246,21 @@
       "slug": "shinhan-investment",
       "thumbnail": "/images/shinhan-investment/ddd.png",
       "heroThumbnail": "/images/shinhan-investment/썸넬-2.png",
+      "overview": {
+        "summary": "투자자의 관심사와 정보 탐색 맥락을 분석해 몰입도 높은 MTS 콘텐츠 경험을 제안했습니다.",
+        "results": [
+          {
+            "title": "주요 콘텐츠 도달 깊이 47% 단축",
+            "desc": "탐색 구조 개선안 제안 및 사내 타운홀 미팅 발표",
+            "media": "/images/shinhan-investment/다시.png"
+          },
+          {
+            "title": "시나리오 기반 프로토타입",
+            "desc": "1년 치 투자 커뮤니티 6곳을 기반으로 주요 이슈 패턴 3가지 도출",
+            "media": "embed:shinhan-scenarios"
+          }
+        ]
+      },
       "title": "해외주식 홈 화면의 콘텐츠 탐색 경험 개선하기",
       "category": "UX 인턴십",
       "catClass": "ux",
@@ -472,6 +502,21 @@
       "slug": "sdui",
       "thumbnail": "/images/sdui/ㅇㅇㅇㅇ.png",
       "heroThumbnail": "/images/sdui/썸넬-2.png",
+      "overview": {
+        "summary": "디자이너의 암묵적인 설계 기준을 AI도 이해하고 활용할 수 있는 디자인 시스템으로 전환했습니다.",
+        "results": [
+          {
+            "title": "구축 환경 최적화",
+            "desc": "5,000개 이상의 화면 구축에 앞서 재사용 가능한 기반 워크플로우 설계",
+            "media": "/images/sdui/______.png"
+          },
+          {
+            "title": "AI-Readable 데이터 구조 전환",
+            "desc": "50개 코어 컴포넌트를 JSON Type으로 표준화해 AI·UX·UI·개발 조직 간 공통 참조 체계 마련",
+            "media": "/images/sdui/냠냐먄ㅁ.png"
+          }
+        ]
+      },
       "title": "머릿속에 있던 컴포넌트 선택 기준을, AI가 읽는 레지스트리로 만들기",
       "category": "Component Registry",
       "catClass": "design-system",
@@ -1101,6 +1146,21 @@
       "github_url": "https://github.com",
       "download_url": "#",
       "heroThumbnail": "/images/ai-requirements/이럴수가-썸넬-2.png",
+      "overview": {
+        "summary": "실무자의 형식지와 암묵지를 구조화해 일관된 요구사항 정의서를 생성하는 AI Workflow를 설계했습니다.",
+        "results": [
+          {
+            "title": "산출물 반영률 70~80%",
+            "desc": "운영팀 검수 기준, 실무에 반영 가능한 수준의 산출물 생성",
+            "media": "/images/ai-requirements/09_human-review-sheet.png"
+          },
+          {
+            "title": "PRD 작성 기간 90% 단축",
+            "desc": "병렬 Agent 기반 문서 생성 자동화로 작성 기간 30일에서 3일로 단축",
+            "media": "/images/ai-requirements/10_wbs-30d-vs-3d.png"
+          }
+        ]
+      },
       "thumbnail": "/images/ai-requirements/이럴수가-썸넬-1.png"
     }
   ]

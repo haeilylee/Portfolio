@@ -13,22 +13,28 @@ import CodeBlock from "@/components/code-block";
 import ClapFloat from "@/components/clap-float";
 import CommentSection from "@/components/comment-section";
 import NextRoadmap from "@/components/next-roadmap";
+import ProjectOverview from "@/components/project-overview";
+import { OVERVIEW_CHOSEN, type OverviewVariant } from "@/components/overview-variants";
+import { resolveOverview } from "@/lib/overview";
 import { getProjectBySlug } from "@/lib/projects";
 
 /**
  * 프로젝트 상세 — 글 중심 본문 구성.
- *  · 상단: 컬렉션·카테고리·기간 eyebrow → 제목 → 요약 → 히어로 → 핵심 인사이트(인용)
+ *  · 상단: 컬렉션·카테고리·기간 eyebrow → 제목 → 히어로(표지) → Project Overview(요약·주요 성과)
  *  · 중단: Skills / Tools 컴팩트 2단
  *  · 하단: 섹션·블록 (TOC·읽기 진행바) → 다음 이야기(시리즈 로드맵) → 댓글
  *  · 우하단: 박수(1인 1회)
  */
-export default function ProjectDetail({ project }: { project: Project }) {
+/** ovVariant: Project Overview 시안(미리보기 /preview/overview에서만 바꾼다) */
+export default function ProjectDetail({ project, ovVariant = OVERVIEW_CHOSEN }: { project: Project; ovVariant?: OverviewVariant }) {
   const all: Section[] = project.sections ?? [];
   // kind: "next" 섹션은 본문·목차에서 빼고, 본문 끝 시리즈 로드맵으로 그린다
   const nextSections = all.filter((s) => s.kind === "next");
   const sections = all.filter((s) => s.kind !== "next");
   const collection = getCollection(project.collection);
   const hero = project.heroThumbnail ?? project.thumbnail;
+  // 주요 성과 ↔ 연결한 본문 자료(이미지·GIF·프로토타입). 본문에 나오는 순서로 정렬된다
+  const overviewItems = project.overview ? resolveOverview(all, project.overview.results ?? []) : [];
 
   const tocItems = [
     { id: "overview", label: project.overviewLabel || "Overview" },
@@ -69,6 +75,9 @@ export default function ProjectDetail({ project }: { project: Project }) {
           <div style={{ borderRadius: "12px", overflow: "hidden", aspectRatio: "16/8", background: hero ? "#eee" : gradientMap[project.catClass] ?? "#ccc", marginBottom: "36px" }}>
             {hero && <img src={hero} alt={stripTitleBreaks(project.title)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />}
           </div>
+
+          {/* 표지 바로 아래 Project Overview(2026-12-03): 채용 담당자용 한 줄 요약 + 주요 성과(누르면 본문 자료 팝오버). 소개·본문 스토리텔링은 그대로 둔다 */}
+          {project.overview && <ProjectOverview summary={project.overview.summary} items={overviewItems} variant={ovVariant} />}
 
           {/* PD 사이트는 핵심 인사이트(인용)를 상세에 넣지 않는다(2026-11-29). 데이터(insight)는 Admin에 남겨 둔다 */}
 

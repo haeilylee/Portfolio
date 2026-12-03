@@ -33,6 +33,29 @@ export interface Section {
   blocks: Block[];
 }
 
+/** Project Overview의 주요 성과 한 줄 */
+export interface OverviewResult {
+  /** 굵은 제목(예: PRD 작성 기간 90% 단축) */
+  title: string;
+  desc: string;
+  /**
+   * 누르면 팝오버로 띄울 본문 자료(src/lib/overview.ts).
+   * 본문 이미지 src(GIF 포함) | "embed:<이름>"(인터랙션) | "section:<섹션 id>"(팝오버 없이 섹션으로 이동). 비우면 링크 없음.
+   * 성과 순서는 이 자료가 본문에 나오는 순서로 자동 정렬된다(2026-12-03 사용자 지정)
+   */
+  media?: string;
+}
+
+/**
+ * 상세 표지(히어로) 바로 아래 Project Overview(2026-12-03).
+ * 소개·본문은 스토리텔링으로 흥미를 끌고, 오버뷰는 채용 담당자가 역량을 빠르게 판단하도록 역할을 나눈다.
+ * 홈 목록 성과(outcomes)와는 별개 필드다.
+ */
+export interface ProjectOverview {
+  summary: string;
+  results: OverviewResult[];
+}
+
 export interface Project {
   slug: string;
   thumbnail?: string;
@@ -52,6 +75,8 @@ export interface Project {
   sections?: Section[];
   /** 목차 첫 항목 이름. 비우면 Overview */
   overviewLabel?: string;
+  /** 표지 바로 아래 Project Overview. 없으면 그리지 않는다 */
+  overview?: ProjectOverview;
   github_url: string;
   download_url: string;
 }

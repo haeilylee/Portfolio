@@ -29,6 +29,8 @@ function Bar() {
   }, [params]);
 
   if (embedded) return null; // 폰 프레임 안: 히어로의 헤더 토글만 남긴다
+  // Project Overview 시안은 자기 A·B·C 바가 있어서 Story 바를 숨긴다(같은 A·B·C라 헷갈림)
+  if (pathname.startsWith("/preview/overview")) return null;
 
   return (
     <>

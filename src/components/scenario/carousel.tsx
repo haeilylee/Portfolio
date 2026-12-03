@@ -36,7 +36,20 @@ import type { ScenarioVariant } from "./variants";
 
 const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 /** 밝은 톤(C): 카드 배경은 탭의 '선택 안 된' 배지 색, 시나리오 정보 영역은 흰색 */
-const LIGHT = { bg: "#f2f4f6", panel: "#ffffff", text: "#191f28", sub: "#4e5968", mute: "#8b95a1", line: "#d1d6db", accent: "#3182f6" };
+// C(글에 쓰는 시안) 색. 배경은 그레이스케일 #f2f4f6(선택 안 된 탭 배지 톤). 글의 파란 이미지 배경과 맞추지 않는다(2026-12-03 사용자 지정)
+const LIGHT = {
+  bg: "#f2f4f6",
+  panel: "#ffffff",
+  text: "#191f28",
+  sub: "#4e5968",
+  soft: "#6b7684",
+  mute: "#8b95a1",
+  faint: "#b0b8c1",
+  line: "#d1d6db",
+  track: "#dfe3e8",
+  tab: "#ffffff",
+  accent: "#3182f6",
+};
 const RADIUS = 18;
 const n = COLUMNS.length;
 const wrap = (i: number) => ((i % n) + n) % n;
@@ -245,7 +258,7 @@ function Scrubber(p: { api: PlayerApi; col: Column; step: number; x: number; y: 
             aria-label={`${st.time} ${st.label}부터 보기`}
             style={{ position: "absolute", left: lefts[i], top: 0, width: widths[i], height: 46, padding: 0, border: "none", background: "transparent", cursor: "pointer" }}
           >
-            <span style={{ position: "absolute", left: 0, right: 0, top: 16, height: 4, borderRadius: 2, background: light ? "#dfe3e8" : "rgba(255,255,255,0.3)", overflow: "hidden" }}>
+            <span style={{ position: "absolute", left: 0, right: 0, top: 16, height: 4, borderRadius: 2, background: light ? LIGHT.track : "rgba(255,255,255,0.3)", overflow: "hidden" }}>
               <span ref={(el) => { fills.current[i] = el; }} style={{ display: "block", width: "100%", height: "100%", background: light ? LIGHT.accent : "#fff", transform: "scaleX(0)", transformOrigin: "0 50%" }} />
             </span>
             <span
@@ -407,13 +420,17 @@ function PlayerShelf() {
 
 /* ═══════════════════════ C · 스토리보드형 ═══════════════════════ */
 
-// 넓은 화면: 폰 | (시나리오 정보 + 단계 목록)
-const C_W = 980;
-const C_H = 900;
-const C_PAD = 44;
-const C_PANEL_X = C_PAD + PHONE.w + 52;
-const C_PANEL_W = C_W - C_PANEL_X - C_PAD;
-const C_BAR_S = C_PANEL_W / COL_W;
+// 글의 다른 이미지 블록처럼 본문 폭을 다 쓰는 배경 한 장에 탭·폰·정보를 넣는다(2026-12-03 사용자 지정: 가로·배경 통일).
+// 넓은 화면: 폰 | (시나리오 정보 + 단계 목록)을 가운데 둔다. 본문 808px이면 0.536배로, 이전에 0.65배로 줄였던 크기와 같다
+const C_W = 1508;
+const C_TOP = 36;
+const C_GAP = 52;
+const C_ID_W = Math.round(465 * 1.3); // 시나리오 정보 흰 카드는 1.3배(2026-12-03 사용자 지정)
+const C_ID_S = C_ID_W / COL_W;
+const C_GROUP_W = PHONE.w + C_GAP + C_ID_W;
+const C_X = (C_W - C_GROUP_W) / 2;
+const C_PANEL_X = C_X + PHONE.w + C_GAP;
+const C_H = C_TOP + PHONE.h + 44;
 // 좁은 화면: 시나리오 정보 · 폰 · 챕터 막대 · 자막을 위에서 아래로
 const CN_INSET = 24;
 const CN_BAR_S = (COL_W - CN_INSET * 2) / COL_W;
@@ -421,9 +438,6 @@ const CN_PHONE_Y = CN_INSET + BAR_H * CN_BAR_S + 28;
 const CN_SCRUB_Y = CN_PHONE_Y + PHONE.h + 22;
 const CN_CAP_Y = CN_SCRUB_Y + 46 + 10;
 const CN_H = CN_CAP_Y + 82;
-// 넓은 화면에서는 탭+카드 전체를 본문 폭의 0.65배로 줄여 가운데 둔다(Figma K 0.65, 2026-12-03 사용자 지정: 다른 블록보다 너무 높았음).
-// 좁은 화면은 줄이면 폰 화면 글자가 읽히지 않아 본문 폭 그대로 쓴다
-const C_K = 0.65;
 
 /** 단계 목록: 지금 단계만 펼치고, 단계 사이 선이 진행만큼 차오른다. 누르면 그 단계로 */
 function Timeline({ api, col, step, onJump, style }: { api: PlayerApi; col: Column; step: number; onJump: (i: number) => void; style: React.CSSProperties }) {
@@ -440,7 +454,7 @@ function Timeline({ api, col, step, onJump, style }: { api: PlayerApi; col: Colu
         const cur = i === step;
         const done = i < step;
         const last = i === col.steps.length - 1;
-        const tone = cur ? LIGHT.text : done ? "#6b7684" : "#b0b8c1";
+        const tone = cur ? LIGHT.text : done ? LIGHT.soft : LIGHT.faint;
         return (
           <button
             key={i}
@@ -501,16 +515,16 @@ function BoardCard(p: { col: Column; width: number; wide: boolean; near: boolean
   const s = col.steps[step];
   // 넓을 때와 좁을 때 같은 요소 순서를 유지한다(폰이 다시 만들어지지 않게)
   return (
-    <Scaled w={wide ? C_W : COL_W} h={wide ? C_H : CN_H} width={p.width} style={{ background: LIGHT.bg }}>
-      <Phone x={wide ? C_PAD : 76.5} y={wide ? C_PAD : CN_PHONE_Y} vpRef={vpRef}>
+    <Scaled w={wide ? C_W : COL_W} h={wide ? C_H : CN_H} width={p.width}>
+      <Phone x={wide ? C_X : 76.5} y={wide ? C_TOP : CN_PHONE_Y} vpRef={vpRef}>
         {p.needsStart && <PlayOverlay onPlay={p.onStart} />}
       </Phone>
       {/* 시나리오 정보(Figma 쇼케이스 하단 바)를 흰 카드로 띄운다 */}
-      <div style={{ position: "absolute", left: wide ? C_PANEL_X : CN_INSET, top: wide ? C_PAD : CN_INSET, width: COL_W, height: BAR_H, transform: `scale(${wide ? C_BAR_S : CN_BAR_S})`, transformOrigin: "0 0" }}>
+      <div style={{ position: "absolute", left: wide ? C_PANEL_X : CN_INSET, top: wide ? C_TOP : CN_INSET, width: COL_W, height: BAR_H, transform: `scale(${wide ? C_ID_S : CN_BAR_S})`, transformOrigin: "0 0" }}>
         <IdentityBar col={col} y={0} radius={18} bg={LIGHT.panel} />
       </div>
       {wide ? (
-        <Timeline api={api} col={col} step={step} onJump={jump} style={{ position: "absolute", left: C_PANEL_X, top: C_PAD + BAR_H * C_BAR_S + 44, width: C_PANEL_W }} />
+        <Timeline api={api} col={col} step={step} onJump={jump} style={{ position: "absolute", left: C_PANEL_X, top: C_TOP + BAR_H * C_ID_S + 44, width: C_ID_W }} />
       ) : (
         <>
           <Scrubber api={api} col={col} step={step} x={76.5} y={CN_SCRUB_Y} w={PHONE.w} onJump={jump} light />
@@ -543,7 +557,7 @@ function Tabs({ idx, apis, onPick, compact }: { idx: number; apis: React.RefObje
     });
   }, [idx, apis]);
   return (
-    <div role="tablist" aria-label="시나리오" style={{ display: "flex", gap: compact ? 6 : 8, marginBottom: compact ? 10 : 12 }}>
+    <div role="tablist" aria-label="시나리오" style={{ display: "flex", gap: compact ? 6 : 8 }}>
       {COLUMNS.map((col, i) => (
         <button
           key={col.key}
@@ -559,8 +573,8 @@ function Tabs({ idx, apis, onPick, compact }: { idx: number; apis: React.RefObje
             borderRadius: compact ? 10 : 12,
             border: "none",
             cursor: "pointer",
-            background: i === idx ? "#191f28" : "#f2f4f6",
-            color: i === idx ? "#fff" : "#4e5968",
+            background: i === idx ? LIGHT.text : LIGHT.tab,
+            color: i === idx ? "#fff" : LIGHT.sub,
             fontSize: compact ? 13 : 14,
             fontWeight: 700,
             letterSpacing: "-0.3px",
@@ -589,7 +603,10 @@ function BoardTabs() {
   const apis = useRef<(PlayerApi | null)[]>(COLUMNS.map(() => null));
   const [onApis] = useState(() => COLUMNS.map((_, i) => (a: PlayerApi) => { apis.current[i] = a; }));
   const wide = colW === 0 || colW >= 640;
-  const width = wide ? Math.round(colW * C_K) : colW;
+  // 설계 좌표 → 화면 배율. 탭 줄의 폭·여백도 같은 배율로 잡아 폰·정보 카드와 줄을 맞춘다
+  const s = colW / (wide ? C_W : COL_W);
+  const padTop = Math.round((wide ? 44 : CN_INSET) * s);
+  const padX = Math.round(CN_INSET * s);
   const canPlay = stage.visible && stage.docVisible && (!stage.reduced || started);
   const nav = (to: number) => {
     setStarted(true);
@@ -599,16 +616,19 @@ function BoardTabs() {
 
   return (
     <figure ref={ref} style={{ margin: "32px 0" }} aria-label="세 가지 시나리오 프로토타입">
-      {/* 폭을 재기 전(서버 렌더)에도 줄인 크기로 자리를 잡아 둔다 */}
-      <div style={{ width: width || (wide ? `${C_K * 100}%` : "100%"), margin: "0 auto" }}>
-        <Tabs idx={idx} apis={apis} onPick={nav} compact={wide} />
-        <div {...swipe.handlers} style={{ overflow: "hidden", borderRadius: wide ? 14 : RADIUS, touchAction: "pan-y" }}>
-          <div style={{ display: "flex", transform: `translate3d(${-idx * width}px, 0, 0)`, transition: `transform 0.7s ${EASE}` }}>
+      {/* 글의 이미지 블록처럼 본문 폭을 다 쓰는 배경 한 장. 모서리도 이미지와 같은 비율(808px에서 20px) */}
+      <div style={{ background: LIGHT.bg, borderRadius: colW ? Math.round(colW * 0.025) : 20, overflow: "hidden" }}>
+        {/* 폭을 재기 전(서버 렌더)에도 같은 비율로 자리를 잡아 둔다 */}
+        <div style={wide ? { width: colW ? C_GROUP_W * s : `${(C_GROUP_W / C_W) * 100}%`, margin: "0 auto", paddingTop: padTop || 24 } : { padding: `${padX}px ${padX}px 0` }}>
+          <Tabs idx={idx} apis={apis} onPick={nav} compact={wide} />
+        </div>
+        <div {...swipe.handlers} style={{ overflow: "hidden", touchAction: "pan-y" }}>
+          <div style={{ display: "flex", transform: `translate3d(${-idx * colW}px, 0, 0)`, transition: `transform 0.7s ${EASE}` }}>
             {COLUMNS.map((col, i) => (
-              <div key={col.key} aria-hidden={i !== idx} style={{ flex: "none", width: width || "100%" }}>
+              <div key={col.key} aria-hidden={i !== idx} style={{ flex: "none", width: colW || "100%" }}>
                 <BoardCard
                   col={col}
-                  width={width}
+                  width={colW}
                   wide={wide}
                   near={stage.near}
                   play={canPlay && i === idx}

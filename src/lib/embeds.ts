@@ -8,6 +8,8 @@ export const EMBEDS = [
     label: "신한투자증권 · 세 가지 시나리오 프로토타입",
     /** 자막·액팅을 고치는 곳 */
     source: "src/data/shinhan-scenarios.ts",
+    /** Project Overview 썸네일(첫 시나리오 첫 화면) */
+    thumb: "/images/shinhan-investment/scenarios/726.webp",
   },
 ] as const;
 

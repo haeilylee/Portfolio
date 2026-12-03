@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import CollectionChips from "@/components/collection-chips";
 import { COLLECTIONS, isCollectionId } from "@/lib/collections";
 import { EMBEDS } from "@/lib/embeds";
+import { locateMedia, sortByArticle } from "@/lib/overview";
 
 const PASS = "hakyeong2026";
 
@@ -39,6 +40,8 @@ type Project = {
   sections?: Section[];
   /** 목차 첫 항목(상단 요약 영역) 이름. 비우면 Overview */
   overviewLabel?: string;
+  /** 상세 표지 바로 아래 Project Overview: 한 줄 요약 + 주요 성과(누르면 본문 자료 팝오버, src/lib/overview.ts). 홈 목록 outcomes와 별개 */
+  overview?: { summary: string; results: { title: string; desc: string; media?: string }[] };
   github_url: string; download_url: string;
 };
 type Hero = { name: string; role: string; bio: string; github: string; linkedin: string };
@@ -383,7 +386,7 @@ export default function AdminPage() {
                   </button>
                   {tab === p.slug && (
                     <nav className="ad-outline">
-                      {[["basic", "기본 정보"], ["images", "이미지"], ["home", "홈 목록"], ["top", "상세 상단"]].map(([id, t]) => (
+                      {[["basic", "기본 정보"], ["images", "이미지"], ["overview", "Project Overview"], ["home", "홈 목록"], ["top", "상세 상단"]].map(([id, t]) => (
                         <a key={id} href={`#${id}`}>{t}</a>
                       ))}
                       <a href="#sections">본문</a>
@@ -465,6 +468,62 @@ export default function AdminPage() {
                       spec={<>상세 상단에서 760×380px · 권장 <b>1520×760</b> (2:1). 비우면 목록 썸네일을 써요.</>}
                       onChange={(v) => setProject(slug, "heroThumbnail", v)} />
                   </div>
+                </Card>
+
+                <Card id="overview" title="Project Overview" desc="상세 표지(히어로) 바로 아래에 나와요. 소개·본문(스토리텔링)과 별개로, 채용 담당자가 역량을 빠르게 볼 수 있게 한 줄 요약과 주요 성과를 적어요. 홈 목록 성과와는 따로예요.">
+                  {(() => {
+                    const ov: NonNullable<Project["overview"]> = p.overview ?? { summary: "", results: [] };
+                    const setOv = (patch: Partial<typeof ov>) => setProject(slug, "overview", { ...ov, ...patch });
+                    // 순서는 연결한 자료가 본문에 나오는 순서로 자동으로 맞춘다(위에 있는 게 1번, 2026-12-03 사용자 지정)
+                    const setRes = (i: number, patch: Partial<(typeof ov.results)[number]>) =>
+                      setOv({ results: sortByArticle(secs, ov.results.map((r, j) => (j === i ? { ...r, ...patch } : r))) });
+                    const bodySecs = secs.filter((s) => s.kind !== "next");
+                    const fileName = (src: string) => src.split("/").pop() ?? src;
+                    return (
+                      <>
+                        <Field label="한 줄 요약">
+                          <textarea className="ad-input" rows={2} value={ov.summary} placeholder="어떤 문제를 어떻게 풀었는지 한 문장으로"
+                            onChange={(e) => setOv({ summary: e.target.value })} />
+                        </Field>
+                        <Field label="주요 성과" hint="굵은 제목 · 설명 · 누르면 팝오버로 띄울 본문 자료(이미지·GIF·▶ 프로토타입). 순서는 고른 자료가 본문에 나오는 순서로 자동으로 맞춰져요(위에 있는 게 1번).">
+                          {ov.results.map((r, i) => {
+                            const at = locateMedia(secs, r.media);
+                            return (
+                              <div key={i} className="ad-row" style={{ alignItems: "flex-start" }}>
+                                <span className="ad-num">{i + 1}</span>
+                                <div style={{ flex: 1, minWidth: 0, display: "grid", gap: 6 }}>
+                                  <input className="ad-input strong" value={r.title} placeholder="제목 (예: PRD 작성 기간 90% 단축)" onChange={(e) => setRes(i, { title: e.target.value })} />
+                                  <textarea className="ad-input" rows={2} value={r.desc} placeholder="설명" onChange={(e) => setRes(i, { desc: e.target.value })} />
+                                  <select className="ad-input" value={r.media ?? ""} onChange={(e) => setRes(i, { media: e.target.value || undefined })}>
+                                    <option value="">연결 안 함(링크 없음)</option>
+                                    {bodySecs.map((s, si) => (
+                                      <optgroup key={s.id} label={`${si + 1}. ${plain(s.title)}`}>
+                                        {s.blocks.map((b, bi) =>
+                                          b.type === "embed" && b.name ? (
+                                            <option key={bi} value={`embed:${b.name}`}>▶ 프로토타입 · {EMBEDS.find((e) => e.name === b.name)?.label ?? b.name}</option>
+                                          ) : b.type === "image" && b.src ? (
+                                            <option key={bi} value={b.src}>{/\.gif$/i.test(b.src) ? "GIF" : "이미지"} · {b.caption || b.alt || fileName(b.src)}</option>
+                                          ) : null,
+                                        )}
+                                        <option value={`section:${s.id}`}>섹션으로 이동만(팝오버 없음)</option>
+                                      </optgroup>
+                                    ))}
+                                  </select>
+                                  {r.media && !at && <span className="ad-warn">연결한 자료를 본문에서 찾을 수 없어요. 다시 골라 주세요.</span>}
+                                  {at?.block?.type === "image" && at.block.src && (
+                                    // eslint-disable-next-line @next/next/no-img-element
+                                    <img src={at.block.src} alt="" style={{ height: 64, width: "auto", maxWidth: 180, objectFit: "cover", borderRadius: 6, border: "1px solid #eee" }} />
+                                  )}
+                                </div>
+                                <IconBtn title="삭제" danger onClick={() => setOv({ results: ov.results.filter((_, j) => j !== i) })}>×</IconBtn>
+                              </div>
+                            );
+                          })}
+                          <button className="ad-add" onClick={() => setOv({ results: [...ov.results, { title: "", desc: "" }] })}>+ 성과 추가</button>
+                        </Field>
+                      </>
+                    );
+                  })()}
                 </Card>
 
                 <Card id="home" title="홈 목록" desc="성과 불릿은 홈 목록에만 나와요. 상세 본문에는 넣지 않아요. PD 홈에는 첫 줄만 보여요.">
@@ -557,7 +616,18 @@ export default function AdminPage() {
                             <div className="ad-grid-sec">
                               <Field label="섹션 제목">
                                 <input className="ad-input strong" value={sec.title}
-                                  onChange={(e) => setSection(slug, si, (s) => ({ ...s, title: e.target.value, id: sectionId(e.target.value, si) }))} />
+                                  onChange={(e) => {
+                                    const title = e.target.value;
+                                    const nid = sectionId(title, si);
+                                    // 제목이 바뀌면 id도 바뀐다. 이 섹션을 가리키던 Project Overview 성과 연결(section:<id>)도 같이 옮긴다
+                                    patchProject(slug, (pp) => {
+                                      const old = (pp.sections ?? [])[si]?.id;
+                                      return {
+                                        sections: (pp.sections ?? []).map((s, i) => (i === si ? { ...s, title, id: nid } : s)),
+                                        ...(pp.overview && old ? { overview: { ...pp.overview, results: pp.overview.results.map((r) => (r.media === `section:${old}` ? { ...r, media: `section:${nid}` } : r)) } } : {}),
+                                      };
+                                    });
+                                  }} />
                               </Field>
                               <Field label="목차 그룹">
                                 <input className="ad-input" list="ad-groups" value={sec.group ?? ""} placeholder="Background"

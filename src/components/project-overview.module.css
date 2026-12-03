@@ -1,0 +1,550 @@
+/* 상세 표지 바로 아래 Project Overview — src/components/project-overview.tsx (시안 A·B·C + 공통 팝오버) */
+.root {
+  margin: 0 0 44px;
+}
+
+/* Skills used / Tools & Stack과 같은 eyebrow */
+.label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #ccc;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.summary {
+  margin: 0 0 22px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: -0.035em;
+  color: #111;
+  word-break: keep-all;
+}
+
+.sub {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #999;
+  margin-bottom: 10px;
+}
+
+/* ---------- 공통: 성과 제목·설명, 버튼 ---------- */
+.title {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.03em;
+  color: #111;
+  word-break: keep-all;
+}
+
+.desc {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.6;
+  letter-spacing: -0.02em;
+  color: #666;
+  word-break: keep-all;
+}
+
+/* 카드·행 전체가 버튼(누르면 팝오버) */
+.trigger {
+  appearance: none;
+  border: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.trigger:focus-visible {
+  outline: 2px solid #3182f6;
+  outline-offset: 2px;
+}
+
+.icon {
+  flex: none;
+  display: block;
+}
+
+/* 무엇이 열리는지 알려 주는 버튼 모양. 프로토타입만 파란색 */
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  background: #f2f4f6;
+  color: #4e5968;
+  transition: background 0.15s, color 0.15s;
+}
+
+.action[data-kind="prototype"] {
+  background: #3182f6;
+  color: #fff;
+}
+
+.trigger:hover .action {
+  color: #191f28;
+}
+
+.trigger:hover .action[data-kind="prototype"] {
+  background: #1b64da;
+  color: #fff;
+}
+
+/* ---------- A · 카드 2열 + 아래 보기 버튼 ---------- */
+.gridA {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.gridA > li {
+  display: flex;
+}
+
+/* 리스트 블록 카드와 같은 회색(#f5f6f8) */
+.cardA {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: #f5f6f8;
+  transition: background 0.15s;
+}
+
+.trigger.cardA:hover {
+  background: #eef0f3;
+}
+
+.cardA .action:not([data-kind="prototype"]) {
+  background: #fff;
+}
+
+.footA {
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+/* ---------- B · 번호 목록 + 오른쪽 보기 버튼 ---------- */
+.listB {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid #f0f0f0;
+}
+
+.listB > li {
+  border-bottom: 1px solid #f0f0f0;
+}
+
+/* 글자는 요약 문단과 같은 왼쪽 선에 두고, 눌렀을 때 배경만 양옆으로 12px 넓게 */
+.rowB {
+  display: grid;
+  grid-template-columns: 30px 1fr auto;
+  column-gap: 10px;
+  align-items: center;
+  width: calc(100% + 24px);
+  margin: 0 -12px;
+  box-sizing: border-box;
+  padding: 16px 12px;
+  border-radius: 10px;
+  background: none;
+  transition: background 0.15s;
+}
+
+.trigger.rowB:hover {
+  background: #f9fafb;
+}
+
+.numB {
+  align-self: start;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.55;
+  color: #b0b8c1;
+}
+
+.bodyB {
+  min-width: 0;
+}
+
+.endB {
+  padding-left: 16px;
+}
+
+/* ---------- C · 썸네일 목록 + ▶ 배지 ---------- */
+.listC {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.rowC {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: calc(100% + 20px);
+  margin: 0 -10px;
+  box-sizing: border-box;
+  padding: 10px;
+  border-radius: 14px;
+  background: none;
+  transition: background 0.15s;
+}
+
+.trigger.rowC:hover {
+  background: #f5f6f8;
+}
+
+.thumbC {
+  position: relative;
+  flex: none;
+  width: 184px;
+  aspect-ratio: 16 / 10;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f2f4f6;
+}
+
+.thumbImg {
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+
+.trigger.rowC:hover .thumbImg {
+  transform: scale(1.04);
+}
+
+/* 프로토타입: 회색 배경에서 폰 윗부분이 올라와 있는 모양(글의 시나리오 블록과 같은 톤) */
+.phoneC {
+  position: absolute;
+  left: 50%;
+  top: 14%;
+  bottom: -40%;
+  aspect-ratio: 375 / 812;
+  transform: translateX(-50%);
+  border: 2.5px solid #191f28;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+  transition: top 0.25s;
+}
+
+.trigger.rowC:hover .phoneC {
+  top: 10%;
+}
+
+.phoneImg {
+  object-fit: cover;
+  object-position: top;
+}
+
+.playC {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 38px;
+  height: 38px;
+  margin: -19px 0 0 -19px;
+  padding-left: 3px;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(25, 31, 40, 0.72);
+  color: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+  transition: transform 0.15s;
+}
+
+.playC[data-kind="prototype"] {
+  background: #3182f6;
+}
+
+.trigger.rowC:hover .playC {
+  transform: scale(1.08);
+}
+
+.badgeC {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  background: rgba(25, 31, 40, 0.72);
+  color: #fff;
+}
+
+.badgeC[data-kind="prototype"] {
+  background: #3182f6;
+}
+
+.bodyC {
+  flex: 1;
+  min-width: 0;
+}
+
+.linkC {
+  display: inline-flex;
+  gap: 4px;
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #4e5968;
+}
+
+.linkC[data-kind="prototype"] {
+  color: #3182f6;
+}
+
+/* ---------- 공통 팝오버 ---------- */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(17, 17, 17, 0.56);
+  animation: ovFade 0.16s ease-out;
+}
+
+.pop {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(920px, 100%);
+  max-height: 100%;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.24);
+  overflow: hidden;
+  animation: ovPop 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.popHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 14px 14px 20px;
+}
+
+.popKind {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  background: #f2f4f6;
+  color: #4e5968;
+}
+
+.popKind[data-kind="prototype"] {
+  background: #e8f3ff;
+  color: #3182f6;
+}
+
+.popTitle {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #111;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.popClose {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: #4e5968;
+  cursor: pointer;
+}
+
+.popClose:hover {
+  background: #f2f4f6;
+  color: #191f28;
+}
+
+.popClose:focus-visible,
+.popJump:focus-visible {
+  outline: 2px solid #3182f6;
+  outline-offset: 2px;
+}
+
+.popBody {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0 20px;
+}
+
+/* 글의 인터랙션 블록을 그대로 쓰되, 본문용 위아래 여백은 뺀다 */
+.popEmbed figure {
+  margin: 0 !important;
+}
+
+.popFigure {
+  margin: 0;
+}
+
+.popImg {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100dvh - 210px);
+  margin: 0 auto;
+  border-radius: 10px;
+}
+
+.popCaption {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #999;
+  text-align: center;
+  letter-spacing: -0.02em;
+}
+
+.popFoot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+}
+
+.popWhere {
+  min-width: 0;
+  font-size: 13px;
+  letter-spacing: -0.02em;
+  color: #8b95a1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.popJump {
+  flex: none;
+  margin-left: auto;
+  height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 10px;
+  background: #f2f4f6;
+  color: #191f28;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.popJump:hover {
+  background: #e5e8eb;
+}
+
+@keyframes ovFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ovPop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop,
+  .pop {
+    animation: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .summary {
+    font-size: 17px;
+  }
+  .gridA {
+    grid-template-columns: 1fr;
+  }
+  .rowB {
+    grid-template-columns: 26px 1fr;
+  }
+  .endB {
+    grid-column: 2;
+    padding: 10px 0 0;
+  }
+  .rowC {
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .thumbC {
+    width: 116px;
+  }
+  .backdrop {
+    padding: 12px;
+  }
+  .popHead {
+    padding: 10px 8px 10px 14px;
+  }
+  .popBody {
+    padding: 0 14px;
+  }
+  .popFoot {
+    padding: 12px 14px;
+  }
+}
