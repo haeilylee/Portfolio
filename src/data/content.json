@@ -426,6 +426,10 @@
             {
               "type": "text",
               "content": "이제 이 세가지 시나리오를 소개할게요. "
+            },
+            {
+              "type": "embed",
+              "name": "shinhan-scenarios"
             }
           ],
           "group": "Solution"
