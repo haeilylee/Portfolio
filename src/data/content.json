@@ -384,16 +384,63 @@
               "content": "기존에는 고객이 여러 콘텐츠를 직접 탐색하며 하나의 투자 이슈를 이해해야 했다면, 개선된 홈에서는 **하나의 투자 이슈를 중심으로 관련 정보가 유기적으로 연결되는 경험**을 설계하고자 했어요.\n\n어떤 이슈를 먼저 보여줄지, 이슈의 성격에 따라 어떤 정보를 함께 제공할지, 고객의 관심을 어떻게 심층 탐색과 매매로 이어갈지 고민하며 주요 콘텐츠 기능을 하나씩 구체화해 나갔어요."
             },
             {
+              "type": "text",
+              "content": "이렇게 도출한 세 가지 Key Feature를 중심으로, **투자 이슈의 발견부터 심층 탐색, 매매까지 자연스럽게 이어지는 콘텐츠 경험**을 구체화해 나갔어요."
+            }
+          ]
+        },
+        {
+          "id": "기반으로-낳은거",
+          "title": "기반으로 낳은거",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "소개나해라"
+            },
+            {
               "type": "image",
-              "src": "/images/shinhan-investment/AI-데이터-13.png",
+              "src": "/images/shinhan-investment/AI-데이터-10.png",
               "alt": "",
               "caption": ""
             },
             {
               "type": "text",
-              "content": "다음과같은 키피처룰 증심으로, ~~를 고도화해나갔어요"
+              "content": "소개나해라"
+            },
+            {
+              "type": "image",
+              "src": "/images/shinhan-investment/AI-데이터-12.png",
+              "alt": "",
+              "caption": ""
+            },
+            {
+              "type": "text",
+              "content": "소개나해라"
+            },
+            {
+              "type": "image",
+              "src": "/images/shinhan-investment/AI-데이터-13-1.png",
+              "alt": "",
+              "caption": ""
+            },
+            {
+              "type": "text",
+              "content": "이렇게 도출한 세 가지 Key Feature를 중심으로, **투자 이슈의 발견부터 심층 탐색, 매매까지 자연스럽게 이어지는 콘텐츠 경험**을 구체화해 나갔어요."
             }
-          ]
+          ],
+          "group": "ASIS-TOBE",
+          "subgroup": "UX Approach"
+        },
+        {
+          "id": "세가지-시나리오-소개할거긔",
+          "title": "세가지 시나리오 소개할거긔",
+          "blocks": [
+            {
+              "type": "text",
+              "content": ""
+            }
+          ],
+          "group": "Solution"
         }
       ],
       "github_url": "",
