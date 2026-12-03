@@ -462,8 +462,8 @@
     },
     {
       "slug": "sdui",
-      "thumbnail": "/images/sdui/ㄴㄴㄴ.png",
-      "heroThumbnail": "/images/sdui/thumbnail-detail.png",
+      "thumbnail": "/images/sdui/ㅇㅇㅇㅇ.png",
+      "heroThumbnail": "/images/sdui/썸넬-2.png",
       "title": "머릿속에 있던 컴포넌트 선택 기준을, AI가 읽는 레지스트리로 만들기",
       "category": "Component Registry",
       "catClass": "design-system",
@@ -475,9 +475,7 @@
         "Documentation"
       ],
       "outcomes": [
-        "암묵적인 컴포넌트 선택 기준을 AI가 읽을 수 있는 SDUI 기반 명세 체계로 구조화",
-        "Shadcn/ui 기반 컴포넌트를 디자인·개발 간 공통 언어로 활용할 수 있도록 문서화",
-        "각 컴포넌트에 Do/Don'ts 기준 문서화, UI Designer와 협업하여 실제 구축 시스템으로 정착"
+        "AI에게 디자인 시스템을 전달하는 것만으로 좋은 목업을 만들 수 있을까요? <br> 디자이너의 암묵적인 설계 기준을 AI도 이해할 수 있는 컴포넌트 레지스트리로 구체화했습니다."
       ],
       "tools": [
         {
@@ -540,7 +538,7 @@
             },
             {
               "type": "image",
-              "src": "/images/sdui/스크린샷-2026-11-04-오후-9.08.55.png",
+              "src": "/images/sdui/아아앙.png",
               "alt": "",
               "caption": ""
             },
