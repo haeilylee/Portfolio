@@ -3,11 +3,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import CollectionChips from "@/components/collection-chips";
 import { COLLECTIONS, isCollectionId } from "@/lib/collections";
+import { EMBEDS } from "@/lib/embeds";
 
 const PASS = "hakyeong2026";
 
 type Tool = { name: string; desc: string };
-type BlockType = "text" | "image" | "code" | "callout" | "list" | "table" | "spacer" | "divider" | "step";
+type BlockType = "text" | "image" | "code" | "callout" | "list" | "table" | "spacer" | "divider" | "step" | "embed";
 type Block = {
   type: BlockType;
   content?: string;
@@ -22,6 +23,8 @@ type Block = {
   rows?: { term: string; desc: string }[];
   height?: number;
   step?: string; title?: string; tag?: string; tagColor?: string;
+  /** 인터랙션 블록 이름(src/lib/embeds.ts) */
+  name?: string;
 };
 type Section = { id: string; title: string; group?: string; subgroup?: string; kind?: "next"; nextSlug?: string; blocks: Block[] };
 type Project = {
@@ -59,8 +62,9 @@ const BLOCK_META: Record<BlockType, { label: string; color: string }> = {
   code: { label: "코드", color: "#4e5968" },
   spacer: { label: "여백", color: "#b0b8c1" },
   divider: { label: "구분선", color: "#b0b8c1" },
+  embed: { label: "인터랙션", color: "#d6336c" },
 };
-const BLOCK_ORDER: BlockType[] = ["text", "image", "callout", "list", "table", "step", "code", "spacer", "divider"];
+const BLOCK_ORDER: BlockType[] = ["text", "image", "callout", "list", "table", "step", "code", "spacer", "divider", "embed"];
 
 const plain = (t: string) => t.replace(/<br\s*\/?>/gi, " ").replace(/\s+/g, " ").trim();
 
@@ -74,6 +78,7 @@ function newBlock(type: BlockType): Block {
     case "spacer": return { type, height: 20 };
     case "divider": return { type };
     case "step": return { type, step: "", title: "", tag: "", tagColor: "gray", content: "" };
+    case "embed": return { type, name: EMBEDS[0].name };
     default: return { type: "code", code: "", lang: "", filename: "" };
   }
 }
@@ -814,6 +819,20 @@ function BlockEditor({ block, bi, n, slug, onChange, onMove, onDuplicate, onRemo
       )}
 
       {block.type === "divider" && <div style={{ borderTop: "1px solid #e5e8eb", margin: "6px 0" }} />}
+
+      {block.type === "embed" && (
+        <div style={{ display: "grid", gap: 6 }}>
+          <select className="ad-input" value={block.name ?? ""} onChange={(e) => onChange({ name: e.target.value })}>
+            {!EMBEDS.some((x) => x.name === block.name) && <option value={block.name ?? ""}>알 수 없는 인터랙션 ({block.name || "비어 있음"})</option>}
+            {EMBEDS.map((x) => (
+              <option key={x.name} value={x.name}>{x.label}</option>
+            ))}
+          </select>
+          <span style={{ fontSize: 12, color: "#8b95a1" }}>
+            코드로 만든 인터랙션이에요. 자막·화면 흐름은 {EMBEDS.find((x) => x.name === block.name)?.source ?? "코드"}에서 고쳐요.
+          </span>
+        </div>
+      )}
     </div>
   );
 }

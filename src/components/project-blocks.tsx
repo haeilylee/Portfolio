@@ -2,6 +2,7 @@ import React from "react";
 import type { Block } from "@/lib/projects";
 import CodeBlock from "@/components/code-block";
 import ImageZoom from "@/components/image-zoom";
+import EmbedBlock from "@/components/embed-block";
 
 /**
  * 프로젝트 상세 본문 블록 렌더러.
@@ -320,6 +321,9 @@ export function renderBlock(block: Block, idx: number) {
   }
   if (block.type === "divider") {
     return <hr key={idx} style={{ border: "none", borderTop: "1px solid #ebebeb", margin: "32px 0" }} />;
+  }
+  if (block.type === "embed") {
+    return <EmbedBlock key={idx} name={block.name} />;
   }
   return null;
 }

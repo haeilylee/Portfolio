@@ -15,7 +15,9 @@ export type Block =
   | { type: "table"; rows: { term: string; desc: string }[] }
   | { type: "spacer"; height?: number }
   | { type: "divider" }
-  | { type: "step"; step?: string; title: string; tag?: string; tagColor?: string; content: string };
+  | { type: "step"; step?: string; title: string; tag?: string; tagColor?: string; content: string }
+  /** 코드로 만든 인터랙션(예: 시나리오 프로토타입 플레이어). name 목록은 src/lib/embeds.ts */
+  | { type: "embed"; name: string };
 
 export interface Section {
   id: string;
