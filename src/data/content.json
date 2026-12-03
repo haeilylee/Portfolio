@@ -426,10 +426,6 @@
             {
               "type": "text",
               "content": "이제 이 세가지 시나리오를 소개할게요. "
-            },
-            {
-              "type": "embed",
-              "name": "shinhan-scenarios"
             }
           ],
           "group": "Solution"
@@ -723,9 +719,7 @@
         "Documentation"
       ],
       "outcomes": [
-        "수작업으로 진행되던 요구사항 정의를 AI 워크플로우로 자동화, 실제 WBS 기준 30일 → 3일로 단축",
-        "세그먼트 × 퍼널 전수 조합을 병렬 분석, 단일 관점 검토의 누락을 보완",
-        "역할별 전담 에이전트와 관점별 프롬프트를 설계하는 워크플로우 구축"
+        "문서에 명시된 형식지부터 실무자의 경험에 의존하던 암묵지까지, <br> AI가 참조할 수 있는 지식으로 재구성해 일관된 요구사항 정의서를 생성하는 AI Workflow를 소개합니다."
       ],
       "tools": [
         {
@@ -1098,8 +1092,8 @@
       ],
       "github_url": "https://github.com",
       "download_url": "#",
-      "heroThumbnail": "/images/ai-requirements/01_thumbnail_policy-to-requirements.png",
-      "thumbnail": "/images/ai-requirements/요구사항정의서_썸네일_리스트최적화_2720x2040@2x.png"
+      "heroThumbnail": "/images/ai-requirements/이럴수가-썸넬-2.png",
+      "thumbnail": "/images/ai-requirements/이럴수가-썸넬-1.png"
     }
   ]
 }
