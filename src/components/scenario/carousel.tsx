@@ -421,6 +421,9 @@ const CN_PHONE_Y = CN_INSET + BAR_H * CN_BAR_S + 28;
 const CN_SCRUB_Y = CN_PHONE_Y + PHONE.h + 22;
 const CN_CAP_Y = CN_SCRUB_Y + 46 + 10;
 const CN_H = CN_CAP_Y + 82;
+// 넓은 화면에서는 탭+카드 전체를 본문 폭의 0.65배로 줄여 가운데 둔다(Figma K 0.65, 2026-12-03 사용자 지정: 다른 블록보다 너무 높았음).
+// 좁은 화면은 줄이면 폰 화면 글자가 읽히지 않아 본문 폭 그대로 쓴다
+const C_K = 0.65;
 
 /** 단계 목록: 지금 단계만 펼치고, 단계 사이 선이 진행만큼 차오른다. 누르면 그 단계로 */
 function Timeline({ api, col, step, onJump, style }: { api: PlayerApi; col: Column; step: number; onJump: (i: number) => void; style: React.CSSProperties }) {
@@ -525,7 +528,7 @@ function BoardCard(p: { col: Column; width: number; wide: boolean; near: boolean
   );
 }
 
-function Tabs({ idx, apis, onPick }: { idx: number; apis: React.RefObject<(PlayerApi | null)[]>; onPick: (i: number) => void }) {
+function Tabs({ idx, apis, onPick, compact }: { idx: number; apis: React.RefObject<(PlayerApi | null)[]>; onPick: (i: number) => void; compact: boolean }) {
   const bars = useRef<(HTMLSpanElement | null)[]>([]);
   useEffect(() => {
     const api = apis.current[idx];
@@ -540,7 +543,7 @@ function Tabs({ idx, apis, onPick }: { idx: number; apis: React.RefObject<(Playe
     });
   }, [idx, apis]);
   return (
-    <div role="tablist" aria-label="시나리오" style={{ display: "flex", gap: 8, marginBottom: 12 }}>
+    <div role="tablist" aria-label="시나리오" style={{ display: "flex", gap: compact ? 6 : 8, marginBottom: compact ? 10 : 12 }}>
       {COLUMNS.map((col, i) => (
         <button
           key={col.key}
@@ -552,13 +555,13 @@ function Tabs({ idx, apis, onPick }: { idx: number; apis: React.RefObject<(Playe
             overflow: "hidden",
             flex: 1,
             minWidth: 0,
-            height: 44,
-            borderRadius: 12,
+            height: compact ? 36 : 44,
+            borderRadius: compact ? 10 : 12,
             border: "none",
             cursor: "pointer",
             background: i === idx ? "#191f28" : "#f2f4f6",
             color: i === idx ? "#fff" : "#4e5968",
-            fontSize: 14,
+            fontSize: compact ? 13 : 14,
             fontWeight: 700,
             letterSpacing: "-0.3px",
             padding: "0 8px",
@@ -579,13 +582,14 @@ function Tabs({ idx, apis, onPick }: { idx: number; apis: React.RefObject<(Playe
 
 function BoardTabs() {
   const ref = useRef<HTMLElement>(null);
-  const width = useWidth(ref);
+  const colW = useWidth(ref);
   const stage = useStage(ref);
   const { idx, keys, go } = useActive();
   const [started, setStarted] = useState(false);
   const apis = useRef<(PlayerApi | null)[]>(COLUMNS.map(() => null));
   const [onApis] = useState(() => COLUMNS.map((_, i) => (a: PlayerApi) => { apis.current[i] = a; }));
-  const wide = width === 0 || width >= 640;
+  const wide = colW === 0 || colW >= 640;
+  const width = wide ? Math.round(colW * C_K) : colW;
   const canPlay = stage.visible && stage.docVisible && (!stage.reduced || started);
   const nav = (to: number) => {
     setStarted(true);
@@ -595,26 +599,29 @@ function BoardTabs() {
 
   return (
     <figure ref={ref} style={{ margin: "32px 0" }} aria-label="세 가지 시나리오 프로토타입">
-      <Tabs idx={idx} apis={apis} onPick={nav} />
-      <div {...swipe.handlers} style={{ overflow: "hidden", borderRadius: RADIUS, touchAction: "pan-y" }}>
-        <div style={{ display: "flex", transform: `translate3d(${-idx * width}px, 0, 0)`, transition: `transform 0.7s ${EASE}` }}>
-          {COLUMNS.map((col, i) => (
-            <div key={col.key} aria-hidden={i !== idx} style={{ flex: "none", width: width || "100%" }}>
-              <BoardCard
-                col={col}
-                width={width}
-                wide={wide}
-                near={stage.near}
-                play={canPlay && i === idx}
-                resetKey={keys[i]}
-                onEnd={() => go(i + 1)}
-                onApi={onApis[i]}
-                onJumpStart={() => setStarted(true)}
-                needsStart={i === idx && stage.reduced && !started}
-                onStart={() => setStarted(true)}
-              />
-            </div>
-          ))}
+      {/* 폭을 재기 전(서버 렌더)에도 줄인 크기로 자리를 잡아 둔다 */}
+      <div style={{ width: width || (wide ? `${C_K * 100}%` : "100%"), margin: "0 auto" }}>
+        <Tabs idx={idx} apis={apis} onPick={nav} compact={wide} />
+        <div {...swipe.handlers} style={{ overflow: "hidden", borderRadius: wide ? 14 : RADIUS, touchAction: "pan-y" }}>
+          <div style={{ display: "flex", transform: `translate3d(${-idx * width}px, 0, 0)`, transition: `transform 0.7s ${EASE}` }}>
+            {COLUMNS.map((col, i) => (
+              <div key={col.key} aria-hidden={i !== idx} style={{ flex: "none", width: width || "100%" }}>
+                <BoardCard
+                  col={col}
+                  width={width}
+                  wide={wide}
+                  near={stage.near}
+                  play={canPlay && i === idx}
+                  resetKey={keys[i]}
+                  onEnd={() => go(i + 1)}
+                  onApi={onApis[i]}
+                  onJumpStart={() => setStarted(true)}
+                  needsStart={i === idx && stage.reduced && !started}
+                  onStart={() => setStarted(true)}
+                />
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </figure>
