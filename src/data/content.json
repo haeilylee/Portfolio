@@ -818,7 +818,7 @@
             },
             {
               "type": "image",
-              "src": "/images/ai-requirements/02_problem_review-cost.png",
+              "src": "/images/ai-requirements/prd-1.png",
               "alt": "",
               "caption": "요구사항 1건에 필요한 교차 검토 비용"
             },
@@ -856,7 +856,7 @@
             },
             {
               "type": "image",
-              "src": "/images/ai-requirements/03_vicious-loop.png",
+              "src": "/images/ai-requirements/prd-2.png",
               "alt": "",
               "caption": "수작업 구조에서 반복되는 악순환"
             },
@@ -878,7 +878,7 @@
             },
             {
               "type": "image",
-              "src": "/images/ai-requirements/ㅇㅇㅇ.png",
+              "src": "/images/ai-requirements/prd-3.png",
               "alt": "",
               "caption": ""
             },
