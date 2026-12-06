@@ -878,13 +878,7 @@
             },
             {
               "type": "image",
-              "src": "/images/ai-requirements/prd-3.png",
-              "alt": "",
-              "caption": ""
-            },
-            {
-              "type": "image",
-              "src": "/images/ai-requirements/04_pivot-test.png",
+              "src": "/images/ai-requirements/울랄라.png",
               "alt": "",
               "caption": ""
             },
@@ -927,7 +921,7 @@
             },
             {
               "type": "image",
-              "src": "/images/ai-requirements/11_automation-scope.png",
+              "src": "/images/ai-requirements/prd-5.png",
               "alt": "",
               "caption": "자동화 가능 영역 확정 (Script / LLM / 사람의 경계)"
             },
@@ -954,7 +948,7 @@
             },
             {
               "type": "image",
-              "src": "/images/ai-requirements/05_logic-overview-3steps.png",
+              "src": "/images/ai-requirements/prd-6.png",
               "alt": "",
               "caption": "요구사항을 뽑는 전체 로직"
             },
