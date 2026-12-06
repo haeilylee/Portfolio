@@ -814,7 +814,8 @@
             {
               "type": "callout",
               "label": "요구사항 정의서란?",
-              "content": "프로젝트틀 시작하기 전, 이해관계자들의 요구를 수집/분석하여 시스템이 구현해야 할 기능과 조건들을 명확하게 기록한 문서를 뜻해요."
+              "content": "프로젝트틀 시작하기 전, 이해관계자들의 요구를 수집/분석하여 시스템이 구현해야 할 기능과 조건들을 명확하게 기록한 문서를 뜻해요.",
+              "tone": "orange"
             },
             {
               "type": "image",
@@ -852,7 +853,8 @@
                   "title": "추적 불가",
                   "content": "\"이 요구사항이 어떤 근거에서 나왔지?\"를 역추적할 수 없고, 변경 시 영향 범위 파악도 불가능해요."
                 }
-              ]
+              ],
+              "tone": "orange"
             },
             {
               "type": "image",
@@ -917,7 +919,8 @@
                   "title": "비용과 효율",
                   "content": "단순 파싱까지 LLM에 맡겨 비용/오류를 낭비하고 있진 않은가?"
                 }
-              ]
+              ],
+              "tone": "orange"
             },
             {
               "type": "image",
@@ -932,7 +935,8 @@
             {
               "type": "callout",
               "label": "AI 자동화 설계의 인사이트",
-              "content": "단순 규칙은 스크립트로 싸고 정확하게, 복잡한 판단은 LLM으로 똑똑하게 나누며, 선제적으로 문서를 정제해 'AI의 추론'을 조건부로 결정하는 기준이 시스템의 리소스 ROI를 결정합니다. "
+              "content": "단순 규칙은 스크립트로 싸고 정확하게, 복잡한 판단은 LLM으로 똑똑하게 나누며, 선제적으로 문서를 정제해 'AI의 추론'을 조건부로 결정하는 기준이 시스템의 리소스 ROI를 결정합니다. ",
+              "tone": "orange"
             }
           ]
         },
@@ -958,6 +962,7 @@
             },
             {
               "type": "callout",
+              "tone": "orange",
               "label": "AARRR이란?",
               "content": "기업과 마케터가 고객의 이용 과정을 5가지 단계로 나누어 분석하고 성장을 도모하는 데이터 분석 프레임워크로, 획득/활성화/유지/추천/수익화라는 5단계로 나뉩니다."
             },
@@ -967,7 +972,7 @@
             },
             {
               "type": "image",
-              "src": "/images/ai-requirements/06_funnel-mapping-table.png",
+              "src": "/images/ai-requirements/prd-7.png",
               "alt": "",
               "caption": ""
             },
@@ -977,7 +982,7 @@
             },
             {
               "type": "image",
-              "src": "/images/ai-requirements/12_persona-scenario-1.png",
+              "src": "/images/ai-requirements/prd-8.png",
               "alt": "",
               "caption": "페르소나 별 시나리오 분배"
             }
@@ -991,7 +996,7 @@
           "blocks": [
             {
               "type": "image",
-              "src": "/images/ai-requirements/07_full-workflow.png",
+              "src": "/images/ai-requirements/prd-9.png",
               "alt": "",
               "caption": ""
             },
@@ -1008,11 +1013,12 @@
               "step": "Step 1",
               "title": "requirements-building: AARRR 병렬 분석",
               "tag": "LLM",
-              "tagColor": "purple",
+              "tagColor": "orange",
               "content": "세그먼트(페르소나) × 퍼널 단계 조합마다 전담 서브 에이전트를 병렬로 집중 분석해요. 각 에이전트는 >cold-acquisition<, >churn-retention<처럼 **하나의 페르소나에게 할당된 하나의 여정을 걸으며** 매핑된 문서를 읽고 요구사항을 수집해요."
             },
             {
               "type": "callout",
+              "tone": "orange",
               "label": "왜 AARRR 병렬 분리가 필요한가?",
               "content": "속도만을 최적화하기 위해 병렬화하는 것이 아닙니다. 하나의 거대한 프롬프트에 모든 관점을 통합하는 것보다, **각 역할을 전담하는 에이전트가 자신의 관점을 깊이 파고드는 구조가 더 정밀한 추론을 가능**하게 합니다. 관점별 전용 프롬프트가 곧 품질입니다."
             },
@@ -1021,7 +1027,7 @@
               "step": "Step 2",
               "title": "source: 출처 강제",
               "tag": "TRACEABILITY",
-              "tagColor": "blue",
+              "tagColor": "orange",
               "content": "최종 산출물로 나오는 모든 요구사항.json 에는 sources 필드가 필수입니다."
             },
             {
@@ -1040,7 +1046,7 @@
             },
             {
               "type": "image",
-              "src": "/images/ai-requirements/08_parallel-process-sources.png",
+              "src": "/images/ai-requirements/prd-10.png",
               "alt": "",
               "caption": "유저 유형/퍼널 → 요구사항 → 원문 출처로 이어지는 데이터 구조"
             },
@@ -1063,7 +1069,8 @@
                   "title": "Q3. 사용자 임팩트",
                   "content": "이게 없으면 사용자가 실제로 불편하거나 막히는가?"
                 }
-              ]
+              ],
+              "tone": "orange"
             },
             {
               "type": "text",

@@ -78,9 +78,16 @@ const stepTagColors: Record<string, { bg: string; fg: string }> = {
   green: { bg: "#e7f6ec", fg: "#1f8a4c" },
   purple: { bg: "#efeafd", fg: "#6d3fd6" },
   blue: { bg: "#e8f1ff", fg: "#1a5fd0" },
-  orange: { bg: "#fff2e3", fg: "#c76a12" },
+  orange: { bg: "#fff2e5", fg: "#FF7B00" },
   gray: { bg: "#f0f0f0", fg: "#666" },
 };
+
+// 리스트 번호 배지·카드 배경 (빨강: #f04452 5%, 주황: 번호만 #FF7B00)
+function listTone(tone?: string) {
+  if (tone === "red") return { badge: "#f04452", bg: "rgba(240, 68, 82, 0.05)" };
+  if (tone === "orange") return { badge: "#FF7B00", bg: "#f5f6f8" }; // 주황은 번호만, 카드는 기본 회색
+  return { badge: "#2c5cff", bg: "#f5f6f8" };
+}
 
 export function renderBlock(block: Block, idx: number) {
   if (block.type === "step") {
@@ -89,7 +96,7 @@ export function renderBlock(block: Block, idx: number) {
       <div key={idx} style={{ margin: "0 0 28px" }}>
         <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "10px" }}>
           <span style={{ fontSize: "16px", fontWeight: 700, color: "#111", letterSpacing: "-0.03em" }}>
-            {block.step ? `Step ${block.step} · ` : ""}{block.title}
+            {block.step?.replace(/^\s*step\s*/i, "").trim() ? `Step ${block.step.replace(/^\s*step\s*/i, "").trim()} · ` : ""}{block.title}
           </span>
           {block.tag && (
             <span
@@ -197,17 +204,16 @@ export function renderBlock(block: Block, idx: number) {
   }
   if (block.type === "list" && block.layout === "stacked") {
     // 제목 아래 내용: 항목마다 회색 카드(기존 리스트와 같은 배경) + 번호 배지 + 굵은 제목 줄 + 그 아래 설명
-    const red = block.tone === "red";
-    const badge = red ? "#f04452" : "#2c5cff";
+    const lt = listTone(block.tone);
     return (
       <ol key={idx} style={{ listStyle: "none", padding: 0, margin: "28px 0", display: "flex", flexDirection: "column", gap: "12px" }}>
         {block.items.map((item, i) => (
-          <li key={i} style={{ display: "flex", gap: "16px", alignItems: "flex-start", wordBreak: "keep-all", padding: "20px 22px", borderRadius: "14px", background: red ? "rgba(240, 68, 82, 0.05)" : "#f5f6f8" }}>
+          <li key={i} style={{ display: "flex", gap: "16px", alignItems: "flex-start", wordBreak: "keep-all", padding: "20px 22px", borderRadius: "14px", background: lt.bg }}>
             <span style={{
               width: "26px",
               height: "26px",
               borderRadius: "8px",
-              background: badge,
+              background: lt.badge,
               color: "#fff",
               fontSize: "13px",
               fontWeight: 700,
@@ -239,7 +245,7 @@ export function renderBlock(block: Block, idx: number) {
             style={{
               position: "relative",
               padding: "14px 16px 14px 50px",
-              background: block.tone === "red" ? "rgba(240, 68, 82, 0.05)" : "#f5f6f8", // 빨강: #f04452 5%
+              background: listTone(block.tone).bg,
               borderRadius: "12px",
               fontSize: "16px",
               lineHeight: 1.75,
@@ -255,7 +261,7 @@ export function renderBlock(block: Block, idx: number) {
               width: "22px",
               height: "22px",
               borderRadius: "7px",
-              background: block.tone === "red" ? "#f04452" : "#2c5cff", // tone: 리스트 넘버링 색 옵션 (기본 파랑 · 빨강)
+              background: listTone(block.tone).badge, // tone: 리스트 넘버링 색 옵션 (기본 파랑 · 빨강 · 주황)
               color: "#fff",
               fontSize: "11px",
               fontWeight: 700,
@@ -273,11 +279,14 @@ export function renderBlock(block: Block, idx: number) {
     );
   }
   if (block.type === "callout") {
+    const t = block.tone === "orange"
+      ? { bg: "#fff2e5", label: "#FF7B00", dot: "#FF7B00" }
+      : { bg: "#f0f4ff", label: "#1a3fd0", dot: "#2c5cff" };
     return (
       <div
         key={idx}
         style={{
-          background: "#f0f4ff",
+          background: t.bg,
           borderRadius: "12px",
           padding: "20px 24px",
           margin: "28px 0",
@@ -291,12 +300,12 @@ export function renderBlock(block: Block, idx: number) {
               gap: "7px",
               fontSize: "12px",
               fontWeight: 700,
-              color: "#1a3fd0",
+              color: t.label,
               letterSpacing: "0.02em",
               marginBottom: "6px",
             }}
           >
-            <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#2c5cff", flexShrink: 0, display: "inline-block" }} />
+            <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: t.dot, flexShrink: 0, display: "inline-block" }} />
             {block.label}
           </div>
         )}

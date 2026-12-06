@@ -18,7 +18,7 @@ type Block = {
   label?: string;
   items?: { title?: string; content: string }[];
   /** 리스트 번호 색. 없으면 기본(파랑) */
-  tone?: "red";
+  tone?: "red" | "orange";
   /** 리스트 모양. 없으면 카드형, "stacked"면 제목 아래 내용 */
   layout?: "stacked";
   rows?: { term: string; desc: string }[];
@@ -797,6 +797,10 @@ function BlockEditor({ block, bi, n, slug, onChange, onMove, onDuplicate, onRemo
         <div className="ad-tint" style={{ display: "grid", gap: 8 }}>
           <input className="ad-input strong" value={block.label ?? ""} placeholder="소제목 (예: Lesson Learned)" onChange={(e) => onChange({ label: e.target.value })} />
           <textarea className="ad-input" rows={3} value={block.content ?? ""} placeholder="콜아웃 본문" onChange={(e) => onChange({ content: e.target.value })} />
+          <select className="ad-input" style={{ width: 120 }} value={block.tone ?? ""} onChange={(e) => onChange({ tone: (e.target.value || undefined) as Block["tone"] })}>
+            <option value="">파랑 (기본)</option>
+            <option value="orange">주황</option>
+          </select>
         </div>
       )}
 
@@ -804,7 +808,7 @@ function BlockEditor({ block, bi, n, slug, onChange, onMove, onDuplicate, onRemo
         <div>
           <div className="ad-tone">
             <span>번호 색</span>
-            {([["", "기본 (파랑)", "#2c5cff"], ["red", "빨강", "#f04452"]] as const).map(([v, label, color]) => (
+            {([["", "기본 (파랑)", "#2c5cff"], ["red", "빨강", "#f04452"], ["orange", "주황", "#FF7B00"]] as const).map(([v, label, color]) => (
               <button key={v} type="button" className={(block.tone ?? "") === v ? "on" : ""} onClick={() => onChange({ tone: v || undefined })}>
                 <i style={{ background: color }}>1</i>{label}
               </button>
