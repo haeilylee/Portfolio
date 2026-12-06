@@ -193,7 +193,7 @@ export function renderBlock(block: Block, idx: number) {
               lineHeight: 1.65,
             }}
           >
-            <span style={{ fontFamily: "'SF Mono', 'Fira Code', monospace", fontWeight: 700, color: "#1a3fd0", fontSize: "14px" }}>
+            <span style={{ fontFamily: "'SF Mono', 'Fira Code', monospace", fontWeight: 700, color: block.tone === "orange" ? "#FF7B00" : "#1a3fd0", fontSize: "14px" }}>
               {row.term}
             </span>
             <span style={{ color: "#474c55", wordBreak: "keep-all" }}>{row.desc}</span>

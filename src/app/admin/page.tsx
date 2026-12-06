@@ -839,6 +839,10 @@ function BlockEditor({ block, bi, n, slug, onChange, onMove, onDuplicate, onRemo
 
       {block.type === "table" && (
         <div>
+          <select className="ad-input" style={{ width: 140, marginBottom: 8 }} value={block.tone ?? ""} onChange={(e) => onChange({ tone: (e.target.value || undefined) as Block["tone"] })}>
+            <option value="">항목 색: 파랑</option>
+            <option value="orange">항목 색: 주황</option>
+          </select>
           {(block.rows ?? []).map((row, ri, arr) => (
             <div key={ri} className="ad-row">
               <input className="ad-input term" style={{ width: 170, flex: "none" }} value={row.term} placeholder="항목"

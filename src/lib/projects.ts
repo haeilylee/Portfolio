@@ -12,7 +12,7 @@ export type Block =
   | { type: "code"; code: string; lang?: string; filename?: string }
   | { type: "callout"; label: string; content: string; tone?: "orange" }
   | { type: "list"; items: { title?: string; content: string }[]; /** 번호 색. 비우면 기본(파랑) */ tone?: "red" | "orange"; /** 모양. 비우면 카드형(제목·내용 한 줄), "stacked"면 제목 아래 내용 */ layout?: "stacked" }
-  | { type: "table"; rows: { term: string; desc: string }[] }
+  | { type: "table"; rows: { term: string; desc: string }[]; /** 항목 글자 색. 비우면 기본(파랑) */ tone?: "orange" }
   | { type: "spacer"; height?: number }
   | { type: "divider" }
   | { type: "step"; step?: string; title: string; tag?: string; tagColor?: string; content: string }
