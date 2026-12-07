@@ -1086,7 +1086,7 @@
           "blocks": [
             {
               "type": "image",
-              "src": "/images/ai-requirements/09_human-review-sheet.png",
+              "src": "/images/ai-requirements/1111.png",
               "alt": "",
               "caption": "출처 직접인용 기반의 교차 검증 시트"
             },
@@ -1103,7 +1103,7 @@
           "blocks": [
             {
               "type": "image",
-              "src": "/images/ai-requirements/10_wbs-30d-vs-3d.png",
+              "src": "/images/ai-requirements/2222.png",
               "alt": "",
               "caption": "실제 WBS 산정 기간과의 비교"
             },
