@@ -29,3 +29,8 @@
 - Admin 저장은 화면에 불러온 데이터 전체로 `content.json`을 덮어쓴다. 코드에서 데이터 구조(필드)를 바꾼 뒤에는 Admin을 새로고침하고 편집해야 한다. 그렇지 않으면 새 필드가 지워진다(2026-11-04 목차 그룹이 지워져 복구함). 커밋 전에 `git diff src/data/content.json`으로 의도치 않게 지워진 필드가 없는지 확인한다.
 - push가 실패해 로컬 커밋만 남는 경우가 있다. `git status`에서 `ahead`가 보이면 push한다.
 - Admin push는 git remote URL에 넣어 둔 PAT로 한다. "배포 중 오류"가 나면 PAT가 만료된 경우가 많다.
+
+## Analytics
+
+- Vercel Analytics는 `src/components/site-analytics.tsx`에서 켠다(2026-12-07). 사용자 본인 방문은 집계하지 않는다: 주소 끝에 `?notrack=1`을 붙여 한 번 열면 그 브라우저는 제외(localStorage `va-disable`), `?notrack=0`으로 되돌린다. `/admin`, `/preview`는 항상 제외.
+- 배포 확인은 바뀐 값이 운영 HTML에 **나타나는지**로 한다. 예전 값이 사라졌는지만 보면, 아직 배포 전인데도 반영됐다고 잘못 판단할 수 있다(2026-12-07 주요 성과 썸네일 건).

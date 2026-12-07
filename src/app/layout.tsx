@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import Nav from "@/components/nav";
-import { Analytics } from "@vercel/analytics/next";
+import SiteAnalytics from "@/components/site-analytics";
 
 export const metadata: Metadata = {
   title: "Hakyeong Lee",
@@ -23,7 +23,7 @@ export default function RootLayout({
         <main style={{ paddingTop: "var(--nav-h)" }}>
           {children}
         </main>
-        <Analytics />
+        <SiteAnalytics />
       </body>
     </html>
   );
