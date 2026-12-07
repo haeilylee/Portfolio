@@ -1155,12 +1155,12 @@
           {
             "title": "산출물 반영률 70~80%",
             "desc": "운영팀 검수 기준, 실무에 반영 가능한 수준의 산출물 생성",
-            "media": "/images/ai-requirements/09_human-review-sheet.png"
+            "media": "/images/ai-requirements/1111.png"
           },
           {
             "title": "PRD 작성 기간 90% 단축",
             "desc": "병렬 Agent 기반 문서 생성 자동화로 작성 기간 30일에서 3일로 단축",
-            "media": "/images/ai-requirements/10_wbs-30d-vs-3d.png"
+            "media": "/images/ai-requirements/2222.png"
           }
         ]
       },
